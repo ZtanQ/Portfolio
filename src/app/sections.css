@@ -149,8 +149,8 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 3.5rem;
-  align-items: start;
-  padding-block: 4.5rem 5.5rem;
+  align-items: center;
+  padding-block: 4.5rem;
 }
 .about h1 {
   font: 500 clamp(4rem, 10vw, 8.5rem) / 0.88 var(--font-display);
@@ -166,26 +166,12 @@
   font: 500 1.75rem/1.25 var(--font-display);
   text-wrap: balance;
 }
-/* Crosses into the dark section below, which is the transition to projects. */
-.collage {
-  position: relative;
-  z-index: 2;
-  align-self: end;
-  margin-bottom: -12.5rem;
-  padding: 0 0 4rem 4.5rem;
-}
-.collage-photo {
+.about-photo {
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
   object-position: 50% 12%;
   border-radius: 4px;
-}
-.collage-screen {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 62%;
 }
 
 /* ---------- Projects ---------- */
@@ -193,7 +179,7 @@
 .gallery {
   background: var(--color-night);
   color: var(--color-paper);
-  padding-block: 11.875rem 7.5rem;
+  padding-block: 7rem 7.5rem;
 }
 .gallery .lead {
   color: var(--color-night-muted);
@@ -1149,13 +1135,6 @@ a.attachment:hover {
   .about-role {
     font-size: 1.5rem;
   }
-  .collage {
-    margin-bottom: -9.375rem;
-    padding-left: 2rem;
-  }
-  .gallery {
-    padding-top: 9.375rem;
-  }
   .wall {
     gap: 3rem 1.5rem;
   }
@@ -1264,10 +1243,6 @@ a.attachment:hover {
   }
   .about h1 {
     font-size: clamp(3.5rem, 19.5vw, 5rem);
-  }
-  .collage {
-    margin-bottom: 0;
-    padding: 0 0 2.5rem 1.75rem;
   }
   .gallery {
     padding-block: 4rem;
