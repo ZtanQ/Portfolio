@@ -2,67 +2,74 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
-import { ThemeToggle } from "./theme-toggle";
 
-const nav = [
-  { href: "/projects", label: "Projects" },
-  { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
+const sections = [
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "stack", label: "Stack" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
 ];
 
+/**
+ * The five home sections are the navigation, from any page. On the home page
+ * the link of the section in view is marked; the progress bar is CSS only.
+ */
 export function SiteHeader() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [inView, setInView] = useState("about");
+
+  useEffect(() => {
+    if (!isHome) return;
+    // A thin band a third of the way down: only one section crosses it.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setInView(entry.target.id);
+        }
+      },
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    for (const { id } of sections) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  const current = isHome
+    ? inView
+    : pathname.startsWith("/projects/")
+      ? "projects"
+      : null;
 
   return (
-    <header className="border-b border-rule">
-      <div className="mx-auto max-w-[70rem] px-6 md:px-12 py-5 flex items-baseline justify-between gap-4">
-        <Link
-          href="/"
-          className="font-display text-body sm:text-card tracking-tight hover:text-accent transition-colors duration-150 shrink-0"
-        >
+    <header className="site-header">
+      <div className="wrap">
+        <Link href="/" className="site-name">
           {site.name}
         </Link>
-
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap justify-end items-baseline gap-x-4 gap-y-2 sm:gap-x-7">
-            {nav.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={
-                      active
-                        ? "font-body text-small text-ink border-b border-accent pb-[3px]"
-                        : "font-body text-small text-ink-muted hover:text-ink border-b border-transparent pb-[3px] transition-colors duration-150"
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-            {/* The CV is what a recruiter came for. It stays one click away
-                from every page, not only from the hero. */}
-            {site.cvAvailable && (
-              <li>
-                <a
-                  href={site.cvPath}
-                  className="font-body text-small text-accent border-b border-accent pb-[3px] hover:opacity-75 transition-opacity duration-150"
-                >
-                  CV
-                </a>
-              </li>
-            )}
-            <li className="flex items-baseline">
-              <ThemeToggle />
-            </li>
-          </ul>
+        <nav aria-label="Sections" className="site-nav">
+          {sections.map(({ id, label }) => (
+            <Link
+              key={id}
+              href={`/#${id}`}
+              aria-current={id === current ? "true" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
+        {site.cvAvailable && (
+          <a href={site.cvPath} className="site-cv">
+            CV
+          </a>
+        )}
       </div>
+      <div className="progress" aria-hidden="true" />
     </header>
   );
 }

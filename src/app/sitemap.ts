@@ -6,7 +6,7 @@ import { getPostMetas } from "@/lib/blog";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
 
-  const staticRoutes = ["", "/projects", "/writing", "/about"].map((path) => ({
+  const staticRoutes = ["", "/writing"].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

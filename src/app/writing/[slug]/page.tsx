@@ -93,11 +93,11 @@ export default async function BlogPostPage({ params }: Props) {
     <article className="mx-auto max-w-[52rem] px-6 md:px-12 py-16 md:py-24">
       <nav
         aria-label="Breadcrumb"
-        className="font-mono text-meta text-ink-muted mb-5 flex flex-wrap gap-x-3"
+        className="font-mono text-meta text-ink-muted mb-5 flex flex-wrap items-center gap-x-3"
       >
         <Link
           href="/writing"
-          className="hover:text-ink transition-colors duration-150"
+          className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink transition-colors duration-150"
         >
           Writing
         </Link>

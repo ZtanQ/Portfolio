@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { projects, getProject } from "@/data/projects";
+import { findTool } from "@/data/stack";
+import { ToolMark } from "@/components/layout/tool-mark";
 import { architectureDiagrams } from "@/components/project/architecture";
+import { ProjectChart } from "@/components/project/project-chart";
 import { ProjectGallery } from "@/components/project/project-gallery";
 
 type Props = {
@@ -20,251 +24,246 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.summary,
+    description: project.line,
   };
 }
 
+const parts = [
+  "Overview",
+  "Problem",
+  "Objective",
+  "Data",
+  "Methodology",
+  "Process",
+  "Results",
+  "Technologies",
+];
+
 /**
- * Two columns, like a lab notebook: the account runs down the main column at
- * a fixed measure, and the margin carries what you check while reading —
- * where the code is, what year, what role, which tools.
- *
- * Two things moved into that margin. The meta used to be a horizontal band
- * under the title, which pushed the actual writing down the page. And the
- * links used to close the page, which meant the repository — the single item
- * a technical reader most wants — sat below three screens of prose. Top right
- * is the first place the eye goes after the title.
- *
- * The margin sits after the summary in source order, so the reading order is
- * the same with or without CSS; `lg:order-*` only moves it sideways.
+ * Same eight parts for every project, so a reader who opened one knows where
+ * to look in the next. Facts that have not been confirmed leave no empty row.
  */
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
-  const metrics = project.metrics ?? [];
-  const images = project.images ?? [];
-  const links = project.links ?? {};
-  const repos = links.repos ?? [];
-  const hasLinks = Boolean(repos.length || links.demo || links.report);
+  const [cover, ...screenshots] = project.images;
   const Architecture = architectureDiagrams[project.slug];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const facts = [
+    { label: "My part", value: project.myPart },
+    { label: "Team", value: project.team },
+    { label: "Course", value: project.course },
+  ].filter((f) => f.value);
+  // Short points read better side by side; sentences need the full line.
+  const shortPoints = project.methodology.points.every((p) => p.length < 40);
 
   return (
-    <article className="mx-auto max-w-[60rem] px-6 md:px-12 py-16 md:py-24">
-      <nav
-        aria-label="Breadcrumb"
-        className="font-mono text-meta text-ink-muted mb-5"
-      >
-        <Link
-          href="/projects"
-          className="hover:text-ink transition-colors duration-150"
-        >
-          Projects
-        </Link>
-        <span aria-hidden="true"> / </span>
-        <span className="tabular">{project.year}</span>
-      </nav>
-
-      <h1 className="font-display text-[2.125rem] md:text-display tracking-tight">
-        {project.title}
-      </h1>
-
-      <p className="mt-6 max-w-[var(--measure)] text-ink-muted">
-        {project.summary}
-      </p>
-
-      {images.length > 1 ? (
-        <div className="mt-10">
-          <ProjectGallery images={images} />
-        </div>
-      ) : (
-        images.length === 1 && (
-          <div className="mt-10 relative aspect-[4/3] max-w-[var(--measure)] overflow-hidden rounded-image border border-rule bg-rule/20">
-            <Image
-              src={images[0].src}
-              alt={images[0].alt}
-              fill
-              sizes="(min-width: 768px) 40rem, 100vw"
-              className="object-cover"
-              priority
-            />
+    <article>
+      <header className="case-hero">
+        <div className="wrap">
+          <Link href="/#projects" className="case-back">
+            All projects
+          </Link>
+          <div className="case-head">
+            <div>
+              <h1>{project.title}</h1>
+              <p className="case-lede">{project.lede}</p>
+            </div>
+            <dl className="case-facts">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+              {project.repos.length > 0 && (
+                <div>
+                  <dt>Code</dt>
+                  <dd>
+                    <RepoLinks repos={project.repos} className="button-light" />
+                  </dd>
+                </div>
+              )}
+            </dl>
           </div>
-        )
-      )}
-
-      <div className="mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,var(--measure))_1fr] gap-x-12 gap-y-12 [&>*]:min-w-0">
-        {/* The margin. Everything here is checked, not read. */}
-        <aside className="lg:order-2 lg:pt-1">
-          <h2 className="sr-only">Project details</h2>
-
-          <dl className="border-t border-rule">
-            {hasLinks && (
-              <div className="py-4 border-b border-rule">
-                <dt className="font-mono text-meta text-ink-muted mb-2">
-                  Code
-                </dt>
-                <dd>
-                  <ul className="flex flex-col gap-2">
-                    {repos.map((repo) => (
-                      <li key={repo.url}>
-                        <a
-                          href={repo.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-small text-accent border-b border-accent/40 hover:border-accent transition-colors duration-150"
-                        >
-                          {repo.label}
-                        </a>
-                      </li>
-                    ))}
-                    {links.demo && (
-                      <li>
-                        <a
-                          href={links.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-small text-accent border-b border-accent/40 hover:border-accent transition-colors duration-150"
-                        >
-                          Live demo
-                        </a>
-                      </li>
-                    )}
-                    {links.report && (
-                      <li>
-                        <a
-                          href={links.report}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-small text-accent border-b border-accent/40 hover:border-accent transition-colors duration-150"
-                        >
-                          Technical report
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                </dd>
-              </div>
-            )}
-
-            <div className="py-4 border-b border-rule">
-              <dt className="font-mono text-meta text-ink-muted mb-1">Year</dt>
-              <dd className="font-mono tabular text-small">{project.year}</dd>
+          {cover && (
+            <div className="case-screen">
+              <span className="bezel">
+                <ViewTransition
+                  name={`screen-${project.slug}`}
+                  share="screen-open"
+                  default="none"
+                >
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    width={1600}
+                    height={1000}
+                    sizes="(min-width: 1200px) 70rem, 94vw"
+                    preload
+                  />
+                </ViewTransition>
+              </span>
             </div>
+          )}
+        </div>
+      </header>
+      {cover && <div className="case-screen-space" aria-hidden="true" />}
 
-            {project.role && (
-              <div className="py-4 border-b border-rule">
-                <dt className="font-mono text-meta text-ink-muted mb-1">
-                  Role
-                </dt>
-                <dd className="text-small text-ink-muted">{project.role}</dd>
-              </div>
-            )}
+      <div className="wrap case">
+        <nav aria-label="On this page" className="case-index">
+          {parts.map((part) => (
+            <a key={part} href={`#${part.toLowerCase()}`}>
+              {part}
+            </a>
+          ))}
+        </nav>
 
-            <div className="py-4 border-b border-rule">
-              <dt className="font-mono text-meta text-ink-muted mb-2">Stack</dt>
-              <dd>
-                <ul className="flex flex-wrap lg:flex-col gap-x-4 gap-y-1 font-mono text-small">
-                  {project.stack.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+        <div className="case-body">
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>{project.overview}</p>
+          </section>
 
-            <div className="py-4 border-b border-rule">
-              <dt className="font-mono text-meta text-ink-muted mb-1">
-                Categories
-              </dt>
-              <dd className="font-mono text-small text-ink-muted">
-                {project.tags.join(", ")}
-              </dd>
-            </div>
-          </dl>
-        </aside>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>{project.problem}</p>
+          </section>
 
-        <div className="lg:order-1">
-          {metrics.length > 0 && (
-            <section>
-              <h2 className="sr-only">Results at a glance</h2>
-              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-7 pb-10 border-b border-rule">
-                {metrics.map((m) => (
-                  <div key={m.label}>
-                    <dd className="font-mono tabular text-figure text-signal-lg leading-none">
-                      {m.value}
-                    </dd>
-                    <dt className="mt-2 font-mono text-meta text-ink-muted">
-                      {m.label}
-                    </dt>
+          <section id="objective">
+            <h2>Objective</h2>
+            <p>{project.objective}</p>
+          </section>
+
+          <section id="data">
+            <h2>Data</h2>
+            {project.data.facts && (
+              <dl className="case-numbers">
+                {project.data.facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
                   </div>
                 ))}
               </dl>
-            </section>
-          )}
-
-          <section className={metrics.length > 0 ? "mt-12" : ""}>
-            <h2 className="font-display text-section tracking-tight mb-4">
-              Context
-            </h2>
-            <p>{project.context}</p>
+            )}
+            <p>{project.data.text}</p>
           </section>
 
-          {project.dataOrigin && (
-            <section className="mt-12">
-              <h2 className="font-display text-section tracking-tight mb-4">
-                Where the data comes from
-              </h2>
-              <p>{project.dataOrigin}</p>
-            </section>
-          )}
+          <section id="methodology">
+            <h2>Methodology</h2>
+            <p>{project.methodology.text}</p>
+            <ul
+              className={
+                shortPoints ? "case-points case-points-short" : "case-points"
+              }
+            >
+              {project.methodology.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {project.methodology.note && <p>{project.methodology.note}</p>}
+          </section>
 
-          {Architecture && (
-            <section className="mt-12">
-              <h2 className="font-display text-section tracking-tight mb-4">
-                Architecture
-              </h2>
-              <p className="mb-6">
-                Container-level view, read off the two repositories rather than
-                drawn from memory.
-              </p>
-              <Architecture />
-            </section>
-          )}
+          <section id="process">
+            <h2>Process</h2>
+            <ol className="steps">
+              {project.process.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  {step.text}
+                </li>
+              ))}
+            </ol>
+            {Architecture && (
+              <>
+                <h3>How the parts connect</h3>
+                <Architecture />
+              </>
+            )}
+            {screenshots.length > 0 && (
+              <>
+                <h3>Screens</h3>
+                <p>The interface is in Spanish.</p>
+                <ProjectGallery images={screenshots} />
+              </>
+            )}
+          </section>
 
-          <section className="mt-12">
-            <h2 className="font-display text-section tracking-tight mb-4">
-              Methodological decisions
-            </h2>
-            <ul className="space-y-4 pl-6 list-disc marker:text-ink-muted">
-              {project.decisions.map((d, i) => (
-                <li key={i}>{d}</li>
+          <section id="results">
+            <h2>Results</h2>
+            {project.results.charts?.map((chart) => (
+              <ProjectChart key={chart.title} chart={chart} />
+            ))}
+            <ul className="case-points">
+              {project.results.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <h3>Limits</h3>
+            <ul className="case-points">
+              {project.limitations.map((limit) => (
+                <li key={limit}>{limit}</li>
               ))}
             </ul>
           </section>
 
-          <section className="mt-12">
-            <h2 className="font-display text-section tracking-tight mb-4">
-              Results
-            </h2>
-            <ul className="space-y-3 pl-6 list-disc marker:text-ink-muted">
-              {project.results.map((r, i) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
+          <section id="technologies">
+            <h2>Technologies</h2>
+            <div className="chips">
+              {project.technologies.map((name) => {
+                const tool = findTool(name);
+                return tool ? (
+                  <Link key={name} href="/#stack" className="chip">
+                    <ToolMark tool={tool} />
+                    {name}
+                  </Link>
+                ) : (
+                  <span key={name} className="chip">
+                    {name}
+                  </span>
+                );
+              })}
+            </div>
+            {project.repos.length > 0 && (
+              <div className="actions">
+                <RepoLinks repos={project.repos} className="button-solid" />
+              </div>
+            )}
           </section>
 
-          <section className="mt-12">
-            <h2 className="font-display text-section tracking-tight mb-4">
-              Limitations
-            </h2>
-            <ul className="space-y-3 pl-6 list-disc marker:text-ink-muted text-ink-muted">
-              {project.limitations.map((l, i) => (
-                <li key={i}>{l}</li>
-              ))}
-            </ul>
-          </section>
+          <nav aria-label="More projects" className="case-next">
+            <Link href="/#projects" className="button">
+              All projects
+            </Link>
+            <Link href={`/projects/${next.slug}`} className="button">
+              Next: {next.title}
+            </Link>
+          </nav>
         </div>
       </div>
     </article>
   );
+}
+
+function RepoLinks({
+  repos,
+  className,
+}: {
+  repos: (typeof projects)[number]["repos"];
+  className: string;
+}) {
+  return repos.map((repo) => (
+    <a
+      key={repo.url}
+      href={repo.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`button ${className}`}
+    >
+      {repo.label}
+    </a>
+  ));
 }
