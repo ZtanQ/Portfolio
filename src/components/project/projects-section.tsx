@@ -6,7 +6,6 @@ import Link from "next/link";
 import type { Screen } from "@/data/projects";
 import type { ToolGroup } from "@/data/stack";
 import { useToolFilter } from "./tool-filter";
-import { Watcher } from "./watcher";
 
 type Props = {
   screens: readonly Screen[];
@@ -20,7 +19,7 @@ const sizes: Record<Screen["size"], string> = {
 };
 
 /**
- * Televisions stacked around Gabriel, drawn from behind, who looks at them.
+ * Televisions stacked around Gabriel, seen from behind, who looks at them.
  * The main project sits in the center and the rest alternate left and right,
  * in the order of the data.
  *
@@ -77,7 +76,15 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
         <div className="wall">
           <div className="wall-center">
             {screens.filter((s) => s.size === "large").map(render)}
-            <Watcher />
+            <div className="watcher">
+              <Image
+                src="/img/gabriel-reyna-back.webp"
+                alt="Gabriel Reyna from behind, sitting in a desk chair and looking at the screens."
+                width={618}
+                height={1400}
+                sizes="16rem"
+              />
+            </div>
           </div>
           {screens.filter((s) => s.size !== "large").map(render)}
         </div>
