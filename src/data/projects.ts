@@ -41,8 +41,6 @@ export type Project = {
   title: string;
   year: number;
   category: string;
-  /** The one figure shown next to the title in the gallery. */
-  figure?: string;
   /** One line for the gallery. */
   line: string;
   /** Question and answer that open the project page. */
@@ -79,7 +77,6 @@ export const projects: readonly Project[] = [
     title: "Smart Kitchen Intelligence",
     year: 2026,
     category: "Data analytics, dashboard",
-    figure: "97% of the loss",
     line: "Finds where ten households lose food and money, from 25,819 stock movements.",
     lede: "Where do ten households lose food and money? One place in the kitchen holds 97% of the loss.",
     size: "large",
@@ -203,7 +200,6 @@ export const projects: readonly Project[] = [
     title: "ALDIMI Predict",
     year: 2026,
     category: "Machine learning",
-    figure: "0.75 macro F1",
     line: "Warns a children’s oncology shelter which supplies will run out and which patients to check first.",
     lede: "Which supplies will the shelter run out of, and which patient needs attention first?",
     size: "wide",
@@ -303,7 +299,6 @@ export const projects: readonly Project[] = [
     title: "Lima apartment prices",
     year: 2026,
     category: "Machine learning, real data",
-    figure: "10.9% median error",
     line: "Estimates the asking price of an apartment in Lima from central bank listings.",
     lede: "How much should an apartment in Lima be listed for? The model gets closer than the rule the market uses.",
     size: "medium",
@@ -407,7 +402,6 @@ export const projects: readonly Project[] = [
     title: "FruitGuard",
     year: 2025,
     category: "Computer vision",
-    figure: "89.7% accuracy",
     line: "Looks at a photo of a fruit and says what it is and whether it is fresh or rotten.",
     lede: "Can a photo tell which fruit this is, and whether it is still fresh?",
     size: "medium",
@@ -510,7 +504,6 @@ export const projects: readonly Project[] = [
     title: "Anti-waste recommender",
     year: 2026,
     category: "Machine learning",
-    figure: "100% of the catalog",
     line: "Suggests what to use or buy next, giving more weight to food about to expire.",
     lede: "What should this household use first, so it does not end up in the trash?",
     size: "medium",
@@ -618,7 +611,6 @@ export const projects: readonly Project[] = [
     title: "LendingClub loans",
     year: 2026,
     category: "Data analytics",
-    figure: "1,348,059 loans",
     line: "Prepares and explores loan data to see what goes with not paying back.",
     lede: "What do loans that were never paid back have in common? The grade says much more than the income.",
     size: "small",
@@ -712,7 +704,6 @@ export const projects: readonly Project[] = [
     title: "Kakuro from a photo",
     year: 2026,
     category: "Computer vision",
-    figure: "54 of 58 solved",
     line: "Reads a photo of a number puzzle and solves it.",
     lede: "Can a computer solve a number puzzle from just a photo of it?",
     size: "small",
@@ -854,7 +845,6 @@ export type Screen = {
   slug: string;
   title: string;
   category: string;
-  figure: string;
   line: string;
   size: NonNullable<Project["size"]>;
   src: string;
@@ -869,7 +859,6 @@ export function getScreens(): readonly Screen[] {
             slug: p.slug,
             title: p.title,
             category: p.category,
-            figure: p.figure ?? "",
             line: p.line,
             size: p.size,
             src: p.images[0].src,

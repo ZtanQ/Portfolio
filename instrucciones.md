@@ -76,8 +76,8 @@ Un solo sitio para Data Science y Data Analytics. El portafolio de videojuegos e
 
 Cinco secciones, cada una con su propio objeto:
 
-1. **About** (`#about`): nombre, rol, un párrafo, botón a los proyectos y al CV. La foto y una pantalla pequeña cruzan hacia la sección oscura de abajo: esa es la transición.
-2. **Featured projects** (`#projects`): pared de pantallas sobre fondo oscuro. El tamaño marca la jerarquía. Título, categoría y cifra siempre visibles; la línea de descripción aparece con cursor o foco y en celular se ve siempre.
+1. **About** (`#about`): nombre, rol, un párrafo, botón a los proyectos y al CV. La foto va sola, alineada con el texto y dentro de la sección.
+2. **Featured projects** (`#projects`): pared de pantallas sobre fondo oscuro. El tamaño marca la jerarquía. Título y categoría siempre visibles, sin cifras de resultados: esas van solo en la página del proyecto; la línea de descripción aparece con cursor o foco y en celular se ve siempre.
 3. **Tech stack** (`#stack`): herramientas por categoría y un teléfono que responde qué es y dónde se usó. "Light up these projects" deja encendidas en la galería solo las pantallas de esa herramienta.
 4. **Experience and education** (`#experience`): tablet con cinco páginas, de lo más antiguo a lo más reciente, y enlaces a los certificados.
 5. **Contact** (`#contact`): correo primero y una ventana de mensaje que abre la app de correo del visitante. Sin backend.

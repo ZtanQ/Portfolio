@@ -24,9 +24,9 @@ const sizes: Record<Screen["size"], string> = {
  * A wall of screens. Size sets the hierarchy: the two main projects keep
  * their place and the rest becomes a row to swipe on a phone.
  *
- * Title, category and figure are always visible. The one-line description
- * slides over the screen on hover or focus, and stays in view where there is
- * no hover.
+ * Title and category are always visible; results stay on the project page.
+ * The one-line description slides over the screen on hover or focus, and
+ * stays in view where there is no hover.
  */
 export function ProjectsSection({ screens, groups, otherWork }: Props) {
   const { tool, setTool } = useToolFilter();
@@ -134,7 +134,6 @@ function ScreenLink({ screen, off }: { screen: Screen; off: boolean }) {
       <span className="screen-stand" aria-hidden="true" />
       <div className="screen-text">
         <h3 id={id}>{screen.title}</h3>
-        <span className="screen-figure">{screen.figure}</span>
         <span className="screen-category">{screen.category}</span>
         <p id={`${id}-line`} className="screen-line">
           {screen.line}
