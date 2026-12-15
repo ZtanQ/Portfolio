@@ -37,7 +37,7 @@ Salieron los juegos publicados, itch.io, el taller GameLab y el curso de pixel a
 
 Después se agregaron el **modo oscuro por defecto** (con botón para pasar a claro) y la **versión en español** en `/es`. Las reglas de ambos están en `instrucciones.md` §6 y §7.
 
-`main` sigue desplegando solo en `https://portfolio-ztanq.vercel.app`. Nada de esto está en producción hasta que la rama se una.
+`main` sigue desplegando solo en `https://portfolio-ztanq.vercel.app`. El rediseño está en producción desde el 15 de diciembre de 2026 (PR #1).
 
 ### Pendiente de este rediseño
 
