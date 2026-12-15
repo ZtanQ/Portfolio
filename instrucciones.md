@@ -28,7 +28,7 @@ Objetivo secundario: un blog corto para documentar decisiones técnicas de mis p
 - **Nombre**: Gabriel Reyna Alvarado
 - **Ubicación**: Lima, Perú
 - **Formación**: Ciencias de la Computación, UPC (noveno ciclo, egreso 2026)
-- **Enfoque**: Data Analysis, Machine Learning aplicado, visión computacional. El desarrollo de videojuegos es la segunda línea; el desarrollo web es capacidad secundaria, no producto.
+- **Enfoque**: Data Science y Data Analytics. El desarrollo de videojuegos tiene su propio portafolio y no se mezcla con este.
 - **Stack técnico real**: Python, scikit-learn, XGBoost, SHAP, Polars/Pandas, Streamlit, Gradio, Tableau, Power BI, SQL, OpenCV, Java/Spring Boot, Git.
 - **Contacto**: g.alonsoreyna@gmail.com · linkedin.com/in/gabriel-reyna-alvarado · github.com/ZtanQ
 
@@ -57,7 +57,6 @@ Ese público desconfía de portafolios genéricos, y en 2026 desconfía además 
 | Runtime React | **React 19** | Server Components, `use` API |
 | Lenguaje | **TypeScript** en modo strict | Nada de `any` |
 | Estilos | **Tailwind CSS v4** con tokens en `@theme` | Sin librerías de componentes pesadas (nada de MUI/Chakra) |
-| Modo tema | **next-themes** con `attribute="class"` | Toggle claro/oscuro |
 | Blog | **MDX** en archivos dentro del repo (`/content/blog/*.mdx`) con `next-mdx-remote/rsc` | Sin CMS, sin BD |
 | Portafolio | Archivo TS: `src/data/projects.ts` exportando arreglo tipado | Sin CMS, sin BD |
 | Hosting | **Vercel**, deploy automático desde `main` en GitHub | |
@@ -71,50 +70,34 @@ Ese público desconfía de portafolios genéricos, y en 2026 desconfía además 
 
 ## 5. Estructura de secciones
 
+Un solo sitio para Data Science y Data Analytics. El portafolio de videojuegos es otro proyecto: aquí solo hay dos menciones (Rural Games Studio y Camote Studio), con puesto, estudio y fechas, sin describirlas.
+
 ### `/` — Home
 
-Orden de secciones. El criterio es §1: interés, después verificación.
+Cinco secciones, cada una con su propio objeto:
 
-1. **Hero comprimido** — nombre, rol objetivo, tagline de una o dos líneas, tres o cuatro tecnologías núcleo, y los CTA (`/projects` y descarga de CV). Todo esto **antes del primer scroll**, en móvil también.
-2. **Selected projects** — tres fichas con `featured: true`. Es la prueba, y va primero.
-3. **Experience** — Cirion antes que Camote, por relevancia y no por fecha.
-4. **Stack con evidencia** — los catorce enlaces de `stack.ts`, en su rol real: verificación de una afirmación ya hecha.
-5. **Writing** y **Contact** — cierre.
+1. **About** (`#about`): nombre, rol, un párrafo, botón a los proyectos y al CV. La foto y una pantalla pequeña cruzan hacia la sección oscura de abajo: esa es la transición.
+2. **Featured projects** (`#projects`): pared de pantallas sobre fondo oscuro. El tamaño marca la jerarquía. Título, categoría y cifra siempre visibles; la línea de descripción aparece con cursor o foco y en celular se ve siempre.
+3. **Tech stack** (`#stack`): herramientas por categoría y un teléfono que responde qué es y dónde se usó. "Light up these projects" deja encendidas en la galería solo las pantallas de esa herramienta.
+4. **Experience and education** (`#experience`): tablet con cinco páginas, de lo más antiguo a lo más reciente, y enlaces a los certificados.
+5. **Contact** (`#contact`): correo primero y una ventana de mensaje que abre la app de correo del visitante. Sin backend.
 
-El bloque completo de stack **no va en el hero**: son catorce decisiones antes de ofrecer una acción. La regla de evidencia que lo sostiene (§15) no cambia; cambia dónde cae.
+### `/projects/[slug]` — Página de proyecto
 
-Este orden reemplaza al documentado en `HANDOFF.md` §5. La razón de aquella decisión —"Experience antes que Projects, porque un reclutador valida experiencia"— sigue siendo válida para *Experience frente a Writing*, pero no frente a los proyectos: la experiencia es una práctica de tres meses y los proyectos son el cuerpo de trabajo.
+Las mismas ocho partes en todos: Overview, Problem, Objective, Data, Methodology, Process, Results y Technologies. Los límites van dentro de Results. `myPart`, `team` y `course` se dejan vacíos si no están confirmados y la fila no aparece.
 
-El home es largo. Debe tener **anclas internas** navegables (`#projects`, `#experience`, `#stack`, `#contact`) para que quien llega buscando algo concreto pueda saltar.
-
-### `/projects` — Portafolio
-- Lista con **filtro por tag**, con el estado en la URL: `Machine Learning`, `Data Visualization`, `Computer Vision`, `Backend`
-- Cada tarjeta: título, año en mono, resumen de una línea, métricas en figuras tabulares, stack
-- **En móvil el título va primero.** Nunca un bloque de métricas por encima del nombre del proyecto: tres numerales sin sujeto no significan nada
-- Cada proyecto tiene página propia en `/projects/[slug]` con esta plantilla:
-  1. Meta compacta (stack, categorías, rol si aplica)
-  2. Números destacados (si hay métricas)
-  3. **Contexto** — qué problema, para quién
-  4. **Origen de los datos** — fuente, tamaño, y si son sintéticos o simulados, por qué y contra qué se validaron
-  5. **Decisiones metodológicas** — numeradas
-  6. **Arquitectura** — diagrama estático cuando el sistema tiene más de una pieza (§15)
-  7. **Resultados** con números
-  8. **Limitaciones** declaradas
-  9. Enlaces: repositorio, **demo en vivo** si existe, reporte técnico
-
-Entre tres y cinco proyectos, nunca más. Hoy son cinco y están completos: agregar los recomendadores de curso (`Steam_recommendations-`, `PicaTeclas`) diluiría el conjunto sin agregar señal. Quedan fuera a propósito.
+El orden de la galería es el del arreglo en `src/data/projects.ts`. Un proyecto sin `size` va a "Other work".
 
 ### `/writing` — Blog
+
 - Lista cronológica inversa de entradas MDX
 - Frontmatter esperado: `title`, `date` (ISO), `description`, `tags`
 - Tiempo de lectura calculado a 220 palabras/minuto
-- Categorías previstas: post-mortems de proyectos, notas metodológicas breves, reseñas
+- Se llega desde el pie de página y desde Achievements
 
-### `/about`
-Foto, bio, áreas de trabajo, educación, idiomas y juegos publicados. Breve. Una sección "sobre mí" larga con aficiones irrelevantes diluye el mensaje.
+### Rutas retiradas
 
-### Contacto
-No tiene página propia: es sección del home más enlace en el footer. Email, LinkedIn, GitHub como definition list, sin formulario.
+`/projects` y `/about` redirigen a su sección del home (`next.config.ts`).
 
 ## 6. Tono y estilo de escritura
 
@@ -139,45 +122,41 @@ Voz:
 
 > An incredible project where I applied my AI knowledge to help families. The results were excellent and I learned a lot working as a team.
 
-## 7. Estilo visual — concepto "cuaderno científico"
+## 7. Estilo visual — editorial con dispositivos
 
-La dirección visual es la de un cuaderno de laboratorio o journal técnico. Papel, tinta, hairlines. Nada de gradientes, glassmorphism, cartas SaaS con sombras suaves ni el combo "fondo negro + verde acid" que se lee como plantilla de portafolio generado.
+Página editorial en crema y serif, donde el contenido digital aparece dentro de objetos reales: pantallas, teléfono, tablet y ventana de mensaje. No debe parecer un videojuego ni una plantilla de tarjetas.
 
-**Modo claro por defecto**, toggle a modo oscuro que respeta la misma lógica (fondo azul-tinta profundo, no negro puro; texto crema, no blanco puro).
+Solo hay modo claro. El contraste entre secciones lo dan la galería, el encabezado de proyecto y el pie, que son oscuros.
 
-Paleta (tokens definidos en `src/app/globals.css` con `@theme`):
+Los tokens y sus contrastes medidos están en `src/app/globals.css`. Los estilos de pantallas, teléfono, tablet y página de proyecto están en `src/app/sections.css`.
 
-| Rol | Claro | Oscuro |
+| Token | Valor | Uso |
 |---|---|---|
-| `--color-paper` (fondo) | `#F8F6F0` | `#10171F` |
-| `--color-ink` (texto) | `#1A1A1A` | `#E8E4DA` |
-| `--color-ink-muted` (secundario) | `#6B6B6B` | `#9AA4B0` |
-| `--color-rule` (hairlines) | `#D6D0C0` | `#253242` |
-| `--color-accent` (enlaces, focos) | `#14304A` | `#7DB4E1` |
-| `--color-signal` (destaque puntual) | `#B4841E` | `#E6B563` |
+| `--color-paper` | `#f7f3ea` | Fondo |
+| `--color-card` | `#fffdf8` | Pantallas claras y gráficos |
+| `--color-ink` | `#1c1915` | Texto |
+| `--color-ink-muted` | `#5d5345` | Texto secundario |
+| `--color-accent` | `#7a4a06` | Enlaces y dato destacado |
+| `--color-signal-lg` | `#b8790f` | Solo formas: progreso, foco, pasos. No alcanza para texto |
+| `--color-night` | `#1c1915` | Secciones oscuras |
+| `--color-night-signal` | `#f3c37a` | Cifras y enlaces sobre oscuro |
 
-**Dos colores, dos trabajos**: `--color-accent` solo para navegación y enlaces; `--color-signal` solo para dato. Nunca se cruzan. El acento se usa poco: un color señalando algo importante gana peso solo si el resto está en silencio.
+**Contraste medido, no estimado.** Si entra un color nuevo, se mide contra su fondo y se anota en `globals.css`.
 
-**Contraste verificado, no estimado.** El ámbar oscuro `#8A6410` da 4.97:1. El ámbar más claro `#B4841E` da 3.10:1 y **solo puede usarse en numerales de 24px o más** (`--color-signal-lg`). Los ratios están anotados en `globals.css`: si entra un color nuevo, se rehace la verificación contra fondo claro y oscuro **antes** de usarlo, y se anota igual.
+Tipografía, con `next/font`: **Newsreader** (títulos), **IBM Plex Sans** (texto) e **IBM Plex Mono** (cifras y fechas). Tres familias es el techo.
 
-Tipografía (cargada con `next/font`):
+Movimiento. Son seis y cada uno explica algo; todos tienen versión sin animación con `prefers-reduced-motion`:
 
-- **Fraunces** (display) — títulos y encabezados
-- **Newsreader** (body) — cuerpo largo, lectura sostenida
-- **JetBrains Mono** (mono) — metadata, años, métricas, tags, todo lo que se beneficia de figuras tabulares
+| Qué | Duración |
+|---|---|
+| Las pantallas se encienden al llegar | Sigue al scroll |
+| Destacar una pantalla | 250 ms |
+| La pantalla elegida crece hasta la página del proyecto | 420 ms |
+| El teléfono responde por partes | 280 ms |
+| Cambio de página en la tablet | 220 ms |
+| Progreso de lectura en el menú | Sigue al scroll |
 
-Tres familias es el techo, y son tres a propósito: display, lectura y dato son tres trabajos distintos. La recomendación de mercado habla de dos, pensando en sitios que usan la mono solo de adorno; aquí carga todas las cifras. **No sumar una cuarta, y no bajar a dos.**
-
-Layout:
-- Ancho máximo del contenido: `70rem` para secciones amplias; `--measure` para bloques de lectura
-- Los ~30rem que quedan a la derecha de la prosa en escritorio son **columna de margen**, no vacío: año, rol, equipo, estado. Es el segundo eje vertical del sistema y viene del propio concepto de cuaderno
-- Alineación izquierda. Sin centrar párrafos
-- **Alternancia de densidad**: no todas las secciones con la misma textura. Números y gráficos solo en el hero y en las páginas de proyecto; About, educación, experiencia y writing se quedan en registro editorial
-- Espaciado generoso — el aire es parte del mensaje
-- **Sin** border-radius grandes en paneles, tarjetas y bloques: radios de 2-4px máximo. Es lo que evita que el sitio se lea como chrome de SaaS
-- **Las imágenes son la excepción, y solo ellas**: fotografías, capturas y portadas usan `--radius-image`, hoy 12px, vía la utilidad `rounded-image`. Una imagen ya es una forma blanda, y a estos tamaños un marco de esquina viva se lee como recorte y no como marco. El valor vive en un solo token de `globals.css`: si cambia, cambia en un sitio y en todas las imágenes a la vez. No aplicarlo a nada que no sea una imagen
-- **Sin** sombras difusas. Hairlines de 1px como estructura
-- Figuras tabulares (`font-variant-numeric: tabular-nums`) en toda métrica
+Gráficos en HTML y CSS, sin librerías: una marca destacada, el resto en un tono apagado y el valor siempre escrito.
 
 ## 8. Patrones a evitar (tells de sitio generado)
 
@@ -245,7 +224,7 @@ documentos/       # investigación de referencia, no se publica
 - Nada de `any` en TypeScript
 - Nombres en inglés en el código y en el contenido de UI
 - Commits en español, presente imperativo: `agrega tarjeta de proyecto`, `corrige contraste del hero`
-- En las tarjetas solo el título es enlace; el área clickeable se extiende con `after:absolute after:inset-0`. No envolver la tarjeta entera en un `<Link>`
+- En la galería cada pantalla es un solo enlace, con el título como nombre accesible (`aria-labelledby`) y la línea como descripción
 - **Sin dependencias nuevas** sin justificarlas antes
 - **No hay formateador configurado, y es a propósito.** El código ya sigue el estilo por defecto de Prettier —dos espacios, comillas dobles, punto y coma—, pero Prettier no está instalado ni hay `.prettierrc`. Si corres `npx prettier --check src`, marcará archivos: son saltos de línea CRLF, que `core.autocrlf=true` normaliza a LF al commitear, y un párrafo partido a mano. Nada de eso llega al repositorio. **No hacer un pase de formato sobre el árbol completo**: genera ruido en archivos que nadie tocó y no arregla nada
 - **`CLAUDE.md` y `AGENTS.md` los escribe `next dev`**, no una persona. Reaparecen solos cada vez que arranca el servidor de desarrollo, así que se commitean junto al trabajo en lugar de borrarlos una y otra vez. `CLAUDE.md` es una línea que incluye a `AGENTS.md`; el contenido real es el bloque `nextjs-agent-rules`, que apunta a la documentación de la versión de Next instalada en `node_modules`
@@ -259,7 +238,7 @@ documentos/       # investigación de referencia, no se publica
 - No hacer scroll infinito
 - No pop-ups de cookies (no hay tracking de terceros)
 - No usar librerías de gráficos si un SVG estático alcanza
-- Animación: transiciones de estado por debajo de 200 ms y nada que retrase la lectura. Si entra una microinteracción, se justifica antes; `prefers-reduced-motion` manda siempre
+- Animación: las seis de §7 y nada que retrase la lectura. Si entra una microinteracción, se justifica antes; `prefers-reduced-motion` manda siempre
 
 ## 13. Protocolo para Claude Code
 
