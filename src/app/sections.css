@@ -54,8 +54,8 @@
   color: var(--color-paper);
 }
 .button-light {
-  border-color: var(--color-paper);
-  color: var(--color-paper);
+  border-color: var(--color-night-ink);
+  color: var(--color-night-ink);
 }
 .button:hover {
   background: var(--color-accent);
@@ -99,8 +99,27 @@
   font-size: 0.9375rem;
   white-space: nowrap;
 }
+.site-tools {
+  display: flex;
+  align-items: center;
+}
 .site-cv {
   font-weight: 600;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--color-accent);
+}
+/* Each one names the theme it leads to; only one exists at a time. */
+[data-theme="light"] .to-light,
+html:not([data-theme="light"]) .to-dark {
+  display: none;
 }
 .site-nav a:hover,
 .site-nav a[aria-current],
@@ -139,7 +158,7 @@
   min-height: 2.75rem;
 }
 .site-footer a:hover {
-  color: var(--color-card);
+  color: var(--color-night-ink);
   text-decoration: underline;
 }
 
@@ -177,7 +196,7 @@
 
 .gallery {
   background: var(--color-night);
-  color: var(--color-paper);
+  color: var(--color-night-ink);
   padding-block: 7rem 7.5rem;
 }
 .gallery .lead {
@@ -364,7 +383,7 @@
 .other-work strong {
   display: block;
   font-weight: 600;
-  color: var(--color-paper);
+  color: var(--color-night-ink);
 }
 .other-work a {
   display: inline-flex;
@@ -375,7 +394,7 @@
   text-underline-offset: 4px;
 }
 .other-work a:hover {
-  color: var(--color-card);
+  color: var(--color-night-ink);
 }
 /* On the dark sections the ring needs the light amber. */
 .gallery :focus-visible,
@@ -439,6 +458,11 @@ a.chip:hover {
 .tool-logo {
   width: 22px;
   height: 22px;
+  /* The files are black. */
+  filter: invert(0.92);
+}
+[data-theme="light"] .tool-logo {
+  filter: none;
 }
 .tool-monogram {
   min-width: 22px;
@@ -448,6 +472,7 @@ a.chip:hover {
 .phone {
   padding: 12px;
   background: var(--color-night);
+  border: 1px solid var(--color-night-rule);
   border-radius: 44px;
 }
 .phone-screen {
@@ -494,7 +519,7 @@ a.chip:hover {
 }
 .message-out {
   align-self: flex-end;
-  background: var(--color-night);
+  background: var(--color-ink);
   color: var(--color-paper);
   border-bottom-right-radius: 4px;
 }
@@ -545,6 +570,7 @@ a.attachment:hover {
 .tablet {
   padding: 18px;
   background: var(--color-night);
+  border: 1px solid var(--color-night-rule);
   border-radius: 30px;
 }
 .tablet-screen {
@@ -576,7 +602,7 @@ a.attachment:hover {
   background: var(--color-tint);
 }
 .tablet-tabs button[aria-pressed="true"] {
-  background: var(--color-night);
+  background: var(--color-ink);
   color: var(--color-paper);
   font-weight: 600;
 }
@@ -699,7 +725,7 @@ a.attachment:hover {
 }
 .composer-title {
   background: var(--color-night);
-  color: var(--color-paper);
+  color: var(--color-night-ink);
   font-weight: 600;
 }
 .composer-label {
@@ -725,7 +751,7 @@ a.attachment:hover {
 .case-hero {
   padding-top: 2.5rem;
   background: var(--color-night);
-  color: var(--color-paper);
+  color: var(--color-night-ink);
 }
 .case-back {
   display: inline-flex;
@@ -737,7 +763,7 @@ a.attachment:hover {
   text-underline-offset: 4px;
 }
 .case-back:hover {
-  color: var(--color-card);
+  color: var(--color-night-ink);
 }
 .case-head {
   display: grid;
@@ -1049,7 +1075,7 @@ a.attachment:hover {
   max-height: none;
   margin: auto;
   background: transparent;
-  color: var(--color-paper);
+  color: var(--color-night-ink);
 }
 .viewer-dialog::backdrop {
   background: rgb(28 25 21 / 0.92);
@@ -1059,7 +1085,7 @@ a.attachment:hover {
   aspect-ratio: 16/10;
 }
 .viewer-dialog .viewer-bar p {
-  color: var(--color-paper);
+  color: var(--color-night-ink);
 }
 .viewer-dialog .viewer-arrow:hover {
   color: var(--color-night-signal);
@@ -1142,6 +1168,18 @@ a.attachment:hover {
 @media (max-width: 1080px) {
   .wrap {
     padding-inline: 2rem;
+  }
+  .site-header .wrap {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 0.25rem;
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    overflow-x: auto;
   }
   .title {
     font-size: 3rem;
@@ -1231,18 +1269,6 @@ a.attachment:hover {
   .lead {
     font-size: 1.125rem;
   }
-  .site-header .wrap {
-    flex-wrap: wrap;
-    gap: 0;
-    padding-top: 0.25rem;
-  }
-  .site-nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 0;
-    overflow-x: auto;
-  }
   .site-nav a {
     padding-inline: 0.25rem;
     font-size: 0.875rem;
@@ -1303,6 +1329,7 @@ a.attachment:hover {
   .phone {
     padding: 0;
     background: none;
+    border: 0;
     border-radius: 16px;
   }
   .phone-screen {

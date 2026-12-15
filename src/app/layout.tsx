@@ -27,6 +27,9 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+/** Runs before the first paint, so a saved light theme never flashes dark. */
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -70,7 +73,11 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh flex flex-col">
         <a
           href="#main"

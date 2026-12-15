@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
   { id: "about", label: "About" },
@@ -63,11 +64,17 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        {site.cvAvailable && (
-          <a href={site.cvPath} className="site-cv">
-            CV
-          </a>
-        )}
+        <div className="site-tools">
+          {site.cvAvailable && (
+            <a href={site.cvPath} className="site-cv">
+              CV
+            </a>
+          )}
+          <ThemeToggle
+            toLight="Switch to light mode"
+            toDark="Switch to dark mode"
+          />
+        </div>
       </div>
       <div className="progress" aria-hidden="true" />
     </header>
