@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { Screen } from "@/data/projects";
 import type { ToolGroup } from "@/data/stack";
 import { useToolFilter } from "./tool-filter";
+import { Watcher } from "./watcher";
 
 type Props = {
   screens: readonly Screen[];
@@ -14,19 +15,17 @@ type Props = {
 };
 
 const sizes: Record<Screen["size"], string> = {
-  large: "(min-width: 1081px) 55vw, (min-width: 721px) 46vw, 92vw",
-  wide: "(min-width: 1081px) 38vw, (min-width: 721px) 46vw, 92vw",
-  medium: "(min-width: 1081px) 30vw, (min-width: 721px) 46vw, 78vw",
-  small: "(min-width: 1081px) 22vw, (min-width: 721px) 46vw, 78vw",
+  large: "(min-width: 721px) 40vw, 92vw",
+  small: "(min-width: 721px) 27vw, 46vw",
 };
 
 /**
- * A wall of screens. Size sets the hierarchy: the two main projects keep
- * their place and the rest becomes a row to swipe on a phone.
+ * Televisions stacked around Gabriel, drawn from behind, who looks at them.
+ * The main project sits in the center and the rest alternate left and right,
+ * in the order of the data.
  *
  * Title and category are always visible; results stay on the project page.
- * The one-line description slides over the screen on hover or focus, and
- * stays in view where there is no hover.
+ * The one-line description slides over the screen on hover or focus.
  */
 export function ProjectsSection({ screens, groups, otherWork }: Props) {
   const { tool, setTool } = useToolFilter();
@@ -44,7 +43,6 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
       off={lit ? !lit.includes(screen.slug) : false}
     />
   );
-  const isMain = (s: Screen) => s.size === "large" || s.size === "wide";
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="gallery">
@@ -66,41 +64,42 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
           )}
         </div>
 
+        <div className="section-head">
+          <h2 id="projects-title" className="title">
+            Featured projects
+          </h2>
+          <p className="lead">
+            Seven projects, each one on its own screen. Open any of them to
+            see the data, the method and the result.
+          </p>
+        </div>
+
         <div className="wall">
-          <div className="wall-head">
-            <h2 id="projects-title" className="title">
-              Featured projects
-            </h2>
-            <p className="lead">
-              Seven projects, each one on its own screen. Open any of them to
-              see the data, the method and the result.
-            </p>
+          <div className="wall-center">
+            {screens.filter((s) => s.size === "large").map(render)}
+            <Watcher />
           </div>
+          {screens.filter((s) => s.size !== "large").map(render)}
+        </div>
 
-          {screens.filter(isMain).map(render)}
-          <div className="wall-row">
-            {screens.filter((s) => !isMain(s)).map(render)}
-          </div>
-
-          <div className="other-work">
-            <h3>Other work</h3>
-            <ul>
-              {otherWork.map((p) => (
-                <li key={p.slug}>
-                  <strong>{p.title}</strong>
-                  {p.line}
-                  <br />
-                  <Link href={`/projects/${p.slug}`}>
-                    Open {p.title}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <strong>Crypto price loading</strong>
-                Loads about 7,500 CSV files in parallel. Python and Pandas.
+        <div className="other-work">
+          <h3>Other work</h3>
+          <ul>
+            {otherWork.map((p) => (
+              <li key={p.slug}>
+                <strong>{p.title}</strong>
+                {p.line}
+                <br />
+                <Link href={`/projects/${p.slug}`}>
+                  Open {p.title}
+                </Link>
               </li>
-            </ul>
-          </div>
+            ))}
+            <li>
+              <strong>Crypto price loading</strong>
+              Loads about 7,500 CSV files in parallel. Python and Pandas.
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -131,7 +130,6 @@ function ScreenLink({ screen, off }: { screen: Screen; off: boolean }) {
           <b>Open project</b>
         </span>
       </span>
-      <span className="screen-stand" aria-hidden="true" />
       <div className="screen-text">
         <h3 id={id}>{screen.title}</h3>
         <span className="screen-category">{screen.category}</span>

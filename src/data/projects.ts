@@ -46,7 +46,7 @@ export type Project = {
   /** Question and answer that open the project page. */
   lede: string;
   /** Screen size in the gallery. Projects without one go to "Other work". */
-  size?: "large" | "wide" | "medium" | "small";
+  size?: "large" | "small";
   /** The first image is the screen in the gallery and in the page header. */
   images: readonly ProjectImage[];
   myPart?: string;
@@ -202,7 +202,7 @@ export const projects: readonly Project[] = [
     category: "Machine learning",
     line: "Warns a children’s oncology shelter which supplies will run out and which patients to check first.",
     lede: "Which supplies will the shelter run out of, and which patient needs attention first?",
-    size: "wide",
+    size: "small",
     images: [
       {
         src: "/projects/aldimi-app.webp",
@@ -301,7 +301,7 @@ export const projects: readonly Project[] = [
     category: "Machine learning, real data",
     line: "Estimates the asking price of an apartment in Lima from central bank listings.",
     lede: "How much should an apartment in Lima be listed for? The model gets closer than the rule the market uses.",
-    size: "medium",
+    size: "small",
     images: [
       {
         src: "/projects/precios-lima.webp",
@@ -404,7 +404,7 @@ export const projects: readonly Project[] = [
     category: "Computer vision",
     line: "Looks at a photo of a fruit and says what it is and whether it is fresh or rotten.",
     lede: "Can a photo tell which fruit this is, and whether it is still fresh?",
-    size: "medium",
+    size: "small",
     images: [
       {
         src: "/projects/fruitguard-demo.webp",
@@ -506,7 +506,7 @@ export const projects: readonly Project[] = [
     category: "Machine learning",
     line: "Suggests what to use or buy next, giving more weight to food about to expire.",
     lede: "What should this household use first, so it does not end up in the trash?",
-    size: "medium",
+    size: "small",
     images: [
       {
         src: "/projects/antiwaste-app.webp",
