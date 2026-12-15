@@ -21,10 +21,10 @@ export function AboutSection() {
       </div>
 
       <Image
-        src="/img/gabriel-reyna.webp"
-        alt="Gabriel Reyna on a garden staircase, in a white shirt and tie, with a jacket over the shoulder."
-        width={538}
-        height={717}
+        src="/img/gabriel-reyna-lentes.webp"
+        alt="Gabriel Reyna in glasses, a white shirt and a dark coat, hands in the pockets, with a garden behind."
+        width={1200}
+        height={1500}
         sizes="(min-width: 720px) 36vw, 90vw"
         className="about-photo"
         preload

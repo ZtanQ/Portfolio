@@ -170,7 +170,6 @@
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: 50% 12%;
   border-radius: 4px;
 }
 
@@ -279,10 +278,6 @@
 }
 .screen-large .screen-text h3 {
   font-size: 2rem;
-}
-.screen-figure {
-  font: 500 0.9375rem var(--font-mono);
-  color: var(--color-night-signal);
 }
 .screen-category {
   flex: 1 0 100%;
