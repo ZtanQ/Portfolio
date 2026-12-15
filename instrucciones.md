@@ -38,7 +38,7 @@ Reclutadores técnicos y hiring managers de:
 - Consultoras de datos y áreas de analítica de bancos, retail y telco en Perú
 - Startups regionales de IA
 - Programas de práctica y trainee en Data/ML
-- Roles Data/ML del mercado internacional (por eso el sitio está en inglés, ver §6)
+- Roles Data/ML del mercado internacional (por eso el inglés es el idioma por defecto, ver §6)
 
 Ese público desconfía de portafolios genéricos, y en 2026 desconfía además de portafolios *generados*. La sospecha por defecto es "esto lo escupió un LLM y no hay nadie detrás". Todo el sitio existe para desactivar esa sospecha:
 
@@ -69,6 +69,8 @@ Ese público desconfía de portafolios genéricos, y en 2026 desconfía además 
 **Sobre migrar a Astro**: descartado. La recomendación existe y es razonable en abstracto —islas, cero JS por defecto—, pero este sitio ya es casi todo Server Components con dos islas cliente (toggle de tema y filtro de proyectos), ya está desplegado y ya cumple las metas de Lighthouse. Migrar cuesta semanas y no compra ninguna señal que un reclutador pueda ver. No reabrir sin un número que lo justifique.
 
 ## 5. Estructura de secciones
+
+Cada página existe en dos idiomas: inglés sin prefijo (`/`) y español en `/es`. Las rutas viven en `src/app/[lang]` y `next.config.ts` reescribe lo que no lleva prefijo.
 
 Un solo sitio para Data Science y Data Analytics. El portafolio de videojuegos es otro proyecto: aquí solo hay dos menciones (Rural Games Studio y Camote Studio), con puesto, estudio y fechas, sin describirlas.
 
@@ -101,7 +103,20 @@ El orden de la galería es el del arreglo en `src/data/projects.ts`. Un proyecto
 
 ## 6. Tono y estilo de escritura
 
-**Idioma: inglés, todo el sitio.** El objetivo doble —prácticas en Perú y roles Data/ML internacionales— se resuelve en inglés, que el público peruano de este perfil lee sin fricción. Las rutas en español de la migración (`/proyectos`, `/blog`, `/contacto`) fueron eliminadas; no reintroducirlas ni crear versiones paralelas. Este archivo, `HANDOFF.md` y los mensajes de commit siguen en español: son documentos internos.
+**Idiomas: inglés por defecto y español en `/es`** (pedido de Gabriel, diciembre de 2026). El visitante cambia con el enlace del menú, que lo deja en la misma página. No se redirige según el navegador. Los nombres de ruta son los mismos en los dos idiomas: no crear `/proyectos`, `/blog` ni `/contacto`.
+
+Dónde va cada texto:
+
+| Qué | Inglés | Español |
+|---|---|---|
+| Interfaz | `src/i18n/ui.ts` | `src/i18n/ui.ts` |
+| Proyectos | `src/data/projects.ts` | `src/data/projects.es.ts`, solo texto |
+| Stack | `src/data/stack.ts` | `src/data/stack.es.ts` |
+| Experiencia | `src/data/experience.ts` | `src/data/experience.es.ts` |
+| Portada | `src/data/site.ts` | `src/data/site.ts` |
+| Notas | `content/blog/*.mdx` | `content/blog/es/*.mdx`, mismo nombre de archivo |
+
+Todo cambio de contenido se hace en los dos idiomas. Los valores de los gráficos, las imágenes y los enlaces están solo en `projects.ts`; las cifras citadas dentro de un párrafo sí se repiten. Si falta la traducción de un proyecto o una lista no tiene el mismo largo, el build se detiene. Este archivo, `HANDOFF.md` y los mensajes de commit siguen en español: son documentos internos.
 
 Voz:
 - Primera persona singular por defecto; nosotros solo cuando fue trabajo de equipo
@@ -126,20 +141,21 @@ Voz:
 
 Página editorial en crema y serif, donde el contenido digital aparece dentro de objetos reales: pantallas, teléfono, tablet y ventana de mensaje. No debe parecer un videojuego ni una plantilla de tarjetas.
 
-Solo hay modo claro. El contraste entre secciones lo dan la galería, el encabezado de proyecto y el pie, que son oscuros.
+Modo oscuro por defecto y claro a elección, con el botón del menú (pedido de Gabriel, diciembre de 2026). La elección se guarda en `localStorage` y no depende del sistema operativo. El oscuro es café cálido, no negro azulado. La galería, el encabezado de proyecto y el pie son oscuros en los dos modos y usan los tokens `night`.
 
 Los tokens y sus contrastes medidos están en `src/app/globals.css`. Los estilos de pantallas, teléfono, tablet y página de proyecto están en `src/app/sections.css`.
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--color-paper` | `#f7f3ea` | Fondo |
-| `--color-card` | `#fffdf8` | Pantallas claras y gráficos |
-| `--color-ink` | `#1c1915` | Texto |
-| `--color-ink-muted` | `#5d5345` | Texto secundario |
-| `--color-accent` | `#7a4a06` | Enlaces y dato destacado |
-| `--color-signal-lg` | `#b8790f` | Solo formas: progreso, foco, pasos. No alcanza para texto |
-| `--color-night` | `#1c1915` | Secciones oscuras |
-| `--color-night-signal` | `#f3c37a` | Cifras y enlaces sobre oscuro |
+| Token | Oscuro | Claro | Uso |
+|---|---|---|---|
+| `--color-paper` | `#211d18` | `#f7f3ea` | Fondo |
+| `--color-card` | `#2c2721` | `#fffdf8` | Teléfono, tablet y gráficos |
+| `--color-ink` | `#f3ecdf` | `#1c1915` | Texto |
+| `--color-ink-muted` | `#c2b7a4` | `#5d5345` | Texto secundario |
+| `--color-accent` | `#f3c37a` | `#7a4a06` | Enlaces y dato destacado |
+| `--color-signal-lg` | `#d99a2e` | `#b8790f` | Solo formas: progreso, foco, pasos |
+| `--color-night` | `#14110d` | `#1c1915` | Secciones oscuras en los dos modos |
+| `--color-night-ink` | `#f7f3ea` | igual | Texto sobre `night`. No usar `paper`, que cambia con el modo |
+| `--color-night-signal` | `#f3c37a` | igual | Enlaces sobre `night` |
 
 **Contraste medido, no estimado.** Si entra un color nuevo, se mide contra su fondo y se anota en `globals.css`.
 
@@ -175,7 +191,7 @@ Agregados tras revisar el informe de tendencias 2025–2026. Son las recomendaci
 
 - **Bento grid** de celdas asimétricas con bordes redondeados. Es el patrón dominante de 2026 y por eso mismo es el que más se parece a todos los demás
 - **Glassmorphism**, `backdrop-blur`, bordes `white/10`, nav sticky translúcida
-- **Modo oscuro por defecto** con Slate-900 y acento cian o esmeralda
+- Modo oscuro con **Slate-900 y acento cian o esmeralda**. El oscuro de este sitio es el de §7
 - **Mapa de calor de contribuciones de GitHub**: mide constancia de commits, no capacidad. Es una métrica de vanidad
 - **Skill bars** o cualquier porcentaje/estrellas sobre un lenguaje. El stack enlazado a evidencia (§15) es la alternativa y es mejor
 - **Badges de CI** incrustados en el sitio: van en el README del repositorio, que es donde significan algo

@@ -4,22 +4,27 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
+import { alternates, localePath } from "@/i18n/lang";
+import { getLang } from "@/i18n/server";
+import { ui } from "@/i18n/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return getAllPosts(await getLang()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const lang = await getLang();
+  const post = getPost(lang, slug);
   if (!post) return {};
   return {
     title: post.title,
     description: post.description,
+    alternates: alternates(lang, `/writing/${slug}`),
   };
 }
 
@@ -86,26 +91,28 @@ const mdxComponents = {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const lang = await getLang();
+  const post = getPost(lang, slug);
   if (!post) notFound();
+  const t = ui[lang];
 
   return (
     <article className="mx-auto max-w-[52rem] px-6 md:px-12 py-16 md:py-24">
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t.blog.breadcrumb}
         className="font-mono text-meta text-ink-muted mb-5 flex flex-wrap items-center gap-x-3"
       >
         <Link
-          href="/writing"
+          href={localePath(lang, "/writing")}
           className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink transition-colors duration-150"
         >
-          Writing
+          {t.writing}
         </Link>
         <time dateTime={post.date} className="tabular">
-          {formatDate(post.date)}
+          {formatDate(post.date, lang)}
         </time>
         <span>
-          <span className="tabular">{post.readingMinutes}</span> min read
+          <span className="tabular">{post.readingMinutes}</span> {t.blog.minutes}
         </span>
       </nav>
 

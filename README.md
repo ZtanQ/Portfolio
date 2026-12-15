@@ -3,8 +3,8 @@
 [![CI](https://github.com/ZtanQ/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ZtanQ/Portfolio/actions/workflows/ci.yml)
 
 Sitio personal con foco en proyectos de Data y Machine Learning. Next.js 16 +
-Tailwind v4, sin backend ni base de datos. El contenido del sitio está en
-inglés; la documentación y los commits, en español.
+Tailwind v4, sin backend ni base de datos. El sitio está en
+inglés y en español (`/es`); la documentación y los commits, en español.
 
 - **Producción**: <https://portfolio-ztanq.vercel.app>
 - **Contrato del proyecto**: `instrucciones.md` — sistema de diseño y reglas de

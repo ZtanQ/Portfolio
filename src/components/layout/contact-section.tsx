@@ -1,8 +1,11 @@
 import { site } from "@/data/site";
 import { email, socials } from "@/data/socials";
+import type { Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 import { MessageComposer } from "./message-composer";
 
-export function ContactSection() {
+export function ContactSection({ lang }: { lang: Lang }) {
+  const t = ui[lang].contact;
   return (
     <section
       id="contact"
@@ -12,9 +15,9 @@ export function ContactSection() {
       <div className="contact">
         <div className="contact-text">
           <h2 id="contact-title" className="title">
-            Have a role in mind, or a question about a project?
+            {t.title}
           </h2>
-          <p className="lead">Write to me. Email is the best way to reach me.</p>
+          <p className="lead">{t.lead}</p>
           <a href={`mailto:${email}`} className="contact-email">
             {email}
           </a>
@@ -39,7 +42,7 @@ export function ContactSection() {
             )}
           </div>
         </div>
-        <MessageComposer />
+        <MessageComposer lang={lang} />
       </div>
     </section>
   );

@@ -16,7 +16,7 @@ Una trampa conocida: si borras rutas y el build falla con `TS2307` sobre módulo
 
 Portafolio de datos de Gabriel Reyna, estudiante de Ciencias de la Computación en UPC, Lima. Reúne Data Science y Data Analytics en un solo sitio. El portafolio de videojuegos es otro proyecto.
 
-Doble objetivo: prácticas o trainee en Perú, y roles Data/ML en el mercado internacional. Por eso el sitio está **íntegramente en inglés**.
+Doble objetivo: prácticas o trainee en Perú, y roles Data/ML en el mercado internacional. Por eso el sitio está **en inglés por defecto y en español en `/es`**.
 
 Stack: Next.js 16 (App Router), React 19, TypeScript strict, Tailwind v4. Sin base de datos, sin backend, sin librerías de componentes ni de animación. Los datos viven en `src/data/*.ts` y los posts en `content/blog/*.mdx`.
 
@@ -33,7 +33,9 @@ Rediseño de diciembre de 2026 (propuesta C del lienzo), en `refactor/datos-2026
 
 Se agregaron LendingClub, Kakuro y precios en Lima. FruitGuard pasó de 97.4% a 89.7%: la cifra anterior contaba fotos repetidas entre entrenamiento y prueba, y la página lo explica.
 
-Salieron los juegos publicados, itch.io, el taller GameLab, el curso de pixel art y el modo oscuro.
+Salieron los juegos publicados, itch.io, el taller GameLab y el curso de pixel art.
+
+Después se agregaron el **modo oscuro por defecto** (con botón para pasar a claro) y la **versión en español** en `/es`. Las reglas de ambos están en `instrucciones.md` §6 y §7.
 
 `main` sigue desplegando solo en `https://portfolio-ztanq.vercel.app`. Nada de esto está en producción hasta que la rama se una.
 
@@ -42,6 +44,7 @@ Salieron los juegos publicados, itch.io, el taller GameLab, el curso de pixel ar
 - **El CV publicado todavía dice 97.4%** en FruitGuard (`cv/gabriel-reyna-cv.tex` y su PDF). Contradice la página del proyecto.
 - **LendingClub y Kakuro** no muestran la parte de Gabriel: falta confirmarla. Se llena `myPart` en `projects.ts`.
 - **Los dos repositorios de Career Assessment Platform responden 404** a visitantes (`DecideClaro/Vocatio-backend` y `DecideClaro/frontend-Vocation`). Se quitaron los enlaces; si vuelven a ser públicos, se agregan en `repos`.
+- **El CV en PDF está solo en inglés**, también para quien entra en español.
 - El repositorio público de FruitGuard todavía tiene la versión anterior del modelo.
 
 ---

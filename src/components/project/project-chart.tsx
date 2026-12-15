@@ -8,14 +8,25 @@ const COLUMN_MAX = 200;
  * show the highest one and the one under the cursor, so the full list is in
  * the disclosure below, which is also what a screen reader gets.
  */
-export function ProjectChart({ chart }: { chart: Chart }) {
+export function ProjectChart({
+  chart,
+  numbers,
+}: {
+  chart: Chart;
+  /** Label of the disclosure with the full list. */
+  numbers: string;
+}) {
   return (
     <figure className="chart">
       <figcaption>
         <p className="chart-title">{chart.title}</p>
         <p className="chart-note">{chart.note}</p>
       </figcaption>
-      {chart.kind === "bars" ? <Bars chart={chart} /> : <Columns chart={chart} />}
+      {chart.kind === "bars" ? (
+        <Bars chart={chart} />
+      ) : (
+        <Columns chart={chart} numbers={numbers} />
+      )}
     </figure>
   );
 }
@@ -41,7 +52,13 @@ function Bars({ chart }: { chart: Extract<Chart, { kind: "bars" }> }) {
   );
 }
 
-function Columns({ chart }: { chart: Extract<Chart, { kind: "columns" }> }) {
+function Columns({
+  chart,
+  numbers,
+}: {
+  chart: Extract<Chart, { kind: "columns" }>;
+  numbers: string;
+}) {
   const max = Math.max(...chart.rows.map((r) => r.value));
   return (
     <>
@@ -67,7 +84,7 @@ function Columns({ chart }: { chart: Extract<Chart, { kind: "columns" }> }) {
         </div>
       </div>
       <details>
-        <summary>See the numbers</summary>
+        <summary>{numbers}</summary>
         <ul className="chart-table">
           {chart.rows.map((row) => (
             <li key={row.label}>

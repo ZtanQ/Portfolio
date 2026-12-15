@@ -1,9 +1,14 @@
+import type { Lang } from "@/i18n/lang";
+import { projectsEs, type ProjectText } from "./projects.es";
+
 /**
  * Every project on the site, in gallery order.
  *
  * A figure only goes in here when it can be traced to the project's report,
  * notebook or repository. `myPart`, `team` and `course` stay empty when they
  * have not been confirmed, and the page leaves the row out.
+ *
+ * The Spanish text is in projects.es.ts.
  */
 
 export type ProjectImage = {
@@ -52,7 +57,7 @@ export type Project = {
   myPart?: string;
   team?: string;
   course?: string;
-  repos: readonly { label: string; url: string }[];
+  repos: readonly { url: string }[];
   overview: string;
   problem: string;
   objective: string;
@@ -71,7 +76,7 @@ export type Project = {
   technologies: readonly string[];
 };
 
-export const projects: readonly Project[] = [
+const projectsEn: readonly Project[] = [
   {
     slug: "smart-kitchen-intelligence",
     title: "Smart Kitchen Intelligence",
@@ -106,12 +111,7 @@ export const projects: readonly Project[] = [
       "Data cleaning, quality pipeline, Tableau dashboard, PCA in the analysis",
     team: "3 people",
     course: "Data Visualization, UPC, 2026",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/ZtanQ/Smart_Kitchen",
-      },
-    ],
+    repos: [{ url: "https://github.com/ZtanQ/Smart_Kitchen" }],
     overview:
       "We cleaned three months of kitchen stock records and built a dashboard that shows where food is lost and how much it costs. The answer points to one place to act on first: the refrigerator.",
     problem:
@@ -234,9 +234,7 @@ export const projects: readonly Project[] = [
       "Organized the data, prepared the model and built the first version of the interface",
     team: "4 people",
     course: "Machine Learning, UPC, 2026",
-    repos: [
-      { label: "View on GitHub", url: "https://github.com/itosh10110/ALDIMI" },
-    ],
+    repos: [{ url: "https://github.com/itosh10110/ALDIMI" }],
     overview:
       "A system for a shelter that houses children with cancer and their families. It estimates which supplies will run short in 7 and 14 days and sorts patients by clinical risk, so the staff know where to look first.",
     problem:
@@ -323,12 +321,7 @@ export const projects: readonly Project[] = [
       "Grouping of similar apartments with K-Means, tool comparison and evaluation by submarket",
     team: "4 people",
     course: "Data Mining Tools, UPC, 2026",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/ZtanQ/precios-departamentos-lima",
-      },
-    ],
+    repos: [{ url: "https://github.com/ZtanQ/precios-departamentos-lima" }],
     overview:
       "A model that estimates the listing price of an apartment from its district, size and features. It was tested on listings that came after the ones it learned from.",
     problem:
@@ -430,12 +423,7 @@ export const projects: readonly Project[] = [
     myPart: "Modeling and evaluation",
     team: "3 people",
     course: "Computer vision project, UPC, 2025",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/Dreelliot/FruitGuard",
-      },
-    ],
+    repos: [{ url: "https://github.com/Dreelliot/FruitGuard" }],
     overview:
       "A classifier that measures the color, texture and shape of a photo and decides between 18 options: nine fruits and vegetables, each one fresh or rotten.",
     problem:
@@ -537,12 +525,7 @@ export const projects: readonly Project[] = [
     myPart: "Modeling and deployment",
     team: "3 people",
     course: "UPC, 2026",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/jose-melgar/Smart-Kitchen-Intelligence",
-      },
-    ],
+    repos: [{ url: "https://github.com/jose-melgar/Smart-Kitchen-Intelligence" }],
     overview:
       "The next step after Smart Kitchen Intelligence. The analysis shows where food is lost; this system suggests what to use or buy before that happens.",
     problem:
@@ -632,12 +615,7 @@ export const projects: readonly Project[] = [
       },
     ],
     course: "Data Management, UPC, 2026",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/ZtanQ/TB1_LendingClub",
-      },
-    ],
+    repos: [{ url: "https://github.com/ZtanQ/TB1_LendingClub" }],
     overview:
       "Preparation and exploration of loans from LendingClub, a lending platform in the United States. The project cleans and documents the data and looks at what separates paid loans from unpaid ones.",
     problem:
@@ -725,12 +703,7 @@ export const projects: readonly Project[] = [
       },
     ],
     course: "Topics in Computer Science, UPC, 2026",
-    repos: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/ZtanQ/cc58-tp1-kakuro-grupo3",
-      },
-    ],
+    repos: [{ url: "https://github.com/ZtanQ/cc58-tp1-kakuro-grupo3" }],
     overview:
       "A Kakuro is a crossword made of sums. The system finds the board in a photo, reads the clues and solves it, then draws the answer on the image.",
     problem:
@@ -836,8 +809,82 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+/** Joins the two versions of a list, which must have the same length. */
+function pair<A, B, C>(
+  slug: string,
+  base: readonly A[],
+  text: readonly B[],
+  join: (base: A, text: B) => C,
+): readonly C[] {
+  if (base.length !== text.length) {
+    throw new Error(
+      `projects.es.ts: "${slug}" has a list of ${text.length} where projects.ts has ${base.length}`,
+    );
+  }
+  return base.map((item, i) => join(item, text[i]));
+}
+
+function translate(project: Project): Project {
+  const { slug } = project;
+  const text: ProjectText | undefined = projectsEs[slug];
+  if (!text) throw new Error(`projects.es.ts: missing "${slug}"`);
+  const same = <T>(base: readonly T[], es: readonly T[]) =>
+    pair(slug, base, es, (_, item) => item);
+
+  return {
+    ...project,
+    ...text,
+    title: text.title ?? project.title,
+    images: pair(slug, project.images, text.images, (a, b) => ({ ...a, ...b })),
+    data: {
+      text: text.data.text,
+      facts: pair(
+        slug,
+        project.data.facts ?? [],
+        text.data.facts ?? [],
+        (a, b) => ({ label: b.label, value: b.value ?? a.value }),
+      ),
+    },
+    methodology: {
+      ...text.methodology,
+      points: same(project.methodology.points, text.methodology.points),
+    },
+    process: same(project.process, text.process),
+    results: {
+      points: same(project.results.points, text.results.points),
+      charts: pair(
+        slug,
+        project.results.charts ?? [],
+        text.results.charts ?? [],
+        (chart, { title, note, rows }) =>
+          ({
+            ...chart,
+            title,
+            note,
+            rows: pair<Chart["rows"][number], (typeof rows)[number], unknown>(
+              slug,
+              chart.rows,
+              rows,
+              (a, b) => ({ ...a, ...b }),
+            ),
+          }) as Chart,
+      ),
+    },
+    limitations: same(project.limitations, text.limitations),
+  };
+}
+
+const projects: Record<Lang, readonly Project[]> = {
+  en: projectsEn,
+  es: projectsEn.map(translate),
+};
+
+export function getProjects(lang: Lang): readonly Project[] {
+  return projects[lang];
+}
+
+export function getProject(lang: Lang, slug: string): Project | undefined {
+  return projects[lang].find((p) => p.slug === slug);
 }
 
 /** The slim version that travels to the browser for the gallery and the phone. */
@@ -851,8 +898,8 @@ export type Screen = {
   alt: string;
 };
 
-export function getScreens(): readonly Screen[] {
-  return projects.flatMap((p) =>
+export function getScreens(lang: Lang): readonly Screen[] {
+  return projects[lang].flatMap((p) =>
     p.size && p.images[0]
       ? [
           {
@@ -870,6 +917,6 @@ export function getScreens(): readonly Screen[] {
 }
 
 /** Work shown as a list, without a screen of its own. */
-export function getOtherWork(): readonly Project[] {
-  return projects.filter((p) => !p.size);
+export function getOtherWork(lang: Lang): readonly Project[] {
+  return projects[lang].filter((p) => !p.size);
 }

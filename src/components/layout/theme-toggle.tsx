@@ -1,5 +1,7 @@
 "use client";
 
+import { useLayoutEffect } from "react";
+
 /**
  * Dark unless the visitor chose light. The theme lives in an attribute of
  * <html> and CSS shows the icon that applies, so there is no React state that
@@ -12,6 +14,18 @@ export function ThemeToggle({
   toLight: string;
   toDark: string;
 }) {
+  // The script in layout.tsx already did this on every normal load. Next.js
+  // builds the 404 page in the browser, where that script doesn't run.
+  useLayoutEffect(() => {
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Storage blocked: stays dark.
+    }
+  }, []);
+
   function toggle() {
     const root = document.documentElement;
     const light = root.dataset.theme !== "light";

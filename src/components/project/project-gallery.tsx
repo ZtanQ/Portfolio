@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { ProjectImage } from "@/data/projects";
+import type { Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
 /**
  * Arrows over a stack of screenshots, plus a full-size view. No library, no
@@ -10,10 +12,13 @@ import type { ProjectImage } from "@/data/projects";
  * Escape, focus containment and an inert page behind it for free.
  */
 export function ProjectGallery({
+  lang,
   images,
 }: {
+  lang: Lang;
   images: readonly ProjectImage[];
 }) {
+  const t = ui[lang].viewer;
   const [index, setIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const count = images.length;
@@ -29,8 +34,8 @@ export function ProjectGallery({
 
   const arrows = count > 1 && (
     <>
-      <Arrow direction="left" onClick={() => go(-1)} />
-      <Arrow direction="right" onClick={() => go(1)} />
+      <Arrow direction="left" label={t.previous} onClick={() => go(-1)} />
+      <Arrow direction="right" label={t.next} onClick={() => go(1)} />
     </>
   );
 
@@ -38,14 +43,14 @@ export function ProjectGallery({
   return (
     <div
       role="group"
-      aria-label={`Screenshots, ${count} of them`}
+      aria-label={t.label(count)}
       onKeyDown={onKeyDown}
       className="viewer"
     >
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        aria-label={`View full size: ${current.caption}`}
+        aria-label={t.open(current.caption)}
         className="viewer-open"
       >
         <span className="bezel">
@@ -60,14 +65,14 @@ export function ProjectGallery({
       </button>
       <div className="viewer-bar">
         <p aria-live="polite">
-          {current.caption} ({index + 1} of {count})
+          {current.caption} {t.position(index + 1, count)}
         </p>
         {arrows}
       </div>
 
       <dialog
         ref={dialogRef}
-        aria-label="Screenshot, full size"
+        aria-label={t.dialog}
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}
@@ -88,7 +93,7 @@ export function ProjectGallery({
             onClick={() => dialogRef.current?.close()}
             className="button button-light"
           >
-            Close
+            {t.close}
           </button>
         </div>
       </dialog>
@@ -98,18 +103,18 @@ export function ProjectGallery({
 
 function Arrow({
   direction,
+  label,
   onClick,
 }: {
   direction: "left" | "right";
+  label: string;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={
-        direction === "left" ? "Previous screenshot" : "Next screenshot"
-      }
+      aria-label={label}
       className="viewer-arrow"
     >
       <svg

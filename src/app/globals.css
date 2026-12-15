@@ -8,10 +8,10 @@
    * measured against --color-paper unless noted. */
   --color-paper: #211d18;
   --color-card: #2c2721;       /* screens of the phone, tablet and charts */
-  --color-tint: #29241d;       /* band behind the tablet, chat replies */
+  --color-tint: #393127;       /* band behind the tablet, chat replies */
   --color-selected: #54401a;   /* chosen tool */
   --color-ink: #f3ecdf;        /* 14.26:1 AAA */
-  --color-ink-muted: #c2b7a4;  /*  8.46:1 AAA, 7.47:1 on card */
+  --color-ink-muted: #c2b7a4;  /*  8.46:1 AAA, 6.46:1 on tint */
   --color-rule: #453d32;       /* hairline, not text */
   --color-accent: #f3c37a;     /* 10.29:1 AAA, links and highlighted marks */
   --color-signal-lg: #d99a2e;  /*  6.87:1, shapes only: progress, focus, steps */

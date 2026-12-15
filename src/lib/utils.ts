@@ -1,9 +1,13 @@
+import type { Lang } from "@/i18n/lang";
+
 /**
- * Fecha en formato ES largo: "12 de marzo de 2026"
+ * Fecha larga: "August 15, 2026" o "15 de agosto de 2026". En UTC, porque las
+ * notas solo guardan el día y en Lima saldría el anterior.
  */
-export function formatDate(input: string | Date): string {
+export function formatDate(input: string | Date, lang: Lang): string {
   const d = typeof input === "string" ? new Date(input) : input;
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(lang === "es" ? "es-PE" : "en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

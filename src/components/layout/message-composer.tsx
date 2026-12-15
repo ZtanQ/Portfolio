@@ -2,19 +2,16 @@
 
 import { useState } from "react";
 import { email } from "@/data/socials";
-
-const subjects = [
-  "A role or internship",
-  "A data project",
-  "A question about a project",
-];
+import type { Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
 /**
  * Prepares an email and hands it to the visitor's own app. Nothing is sent
  * or stored by the site, so there is no backend behind this window.
  */
-export function MessageComposer() {
-  const [subject, setSubject] = useState(subjects[0]);
+export function MessageComposer({ lang }: { lang: Lang }) {
+  const t = ui[lang].contact;
+  const [subject, setSubject] = useState(t.subjects[0]);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -31,17 +28,17 @@ export function MessageComposer() {
 
   return (
     <div className="composer">
-      <p className="composer-title">New message</p>
+      <p className="composer-title">{t.window}</p>
       <div>
-        <span className="composer-label">To</span>
+        <span className="composer-label">{t.to}</span>
         {email}
       </div>
       <div role="group" aria-labelledby="message-subject">
         <span id="message-subject" className="composer-label">
-          Subject
+          {t.subject}
         </span>
         <div className="chips">
-          {subjects.map((s) => (
+          {t.subjects.map((s) => (
             <button
               key={s}
               type="button"
@@ -56,18 +53,18 @@ export function MessageComposer() {
       </div>
       <div>
         <label htmlFor="message" className="composer-label">
-          Message
+          {t.message}
         </label>
         <textarea
           id="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Hi Gabriel,"
+          placeholder={t.placeholder}
         />
       </div>
       <div className="actions">
         <a href={href} className="button button-solid">
-          Open in my email app
+          {t.open}
         </a>
         <button
           type="button"
@@ -75,7 +72,7 @@ export function MessageComposer() {
           onClick={copy}
           aria-live="polite"
         >
-          {copied ? "Address copied" : "Copy address"}
+          {copied ? t.copied : t.copy}
         </button>
       </div>
     </div>

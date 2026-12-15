@@ -1,5 +1,6 @@
-import { site } from "@/data/site";
+import { site, siteText } from "@/data/site";
 import { socials } from "@/data/socials";
+import type { Lang } from "@/i18n/lang";
 
 /**
  * Schema.org Person markup. Helps search engines associate the site with
@@ -8,7 +9,7 @@ import { socials } from "@/data/socials";
  * sameAs only lists profiles that resolve — an empty or broken URL here
  * is worse than omitting the field.
  */
-export function PersonJsonLd() {
+export function PersonJsonLd({ lang }: { lang: Lang }) {
   const sameAs = socials
     .filter((s) => s.href.startsWith("http"))
     .map((s) => s.href);
@@ -18,8 +19,8 @@ export function PersonJsonLd() {
     "@type": "Person",
     name: site.name,
     url: site.url,
-    jobTitle: site.role,
-    description: site.description,
+    jobTitle: siteText[lang].role,
+    description: siteText[lang].description,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lima",

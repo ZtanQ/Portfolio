@@ -3,41 +3,35 @@ import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { projects, getProject } from "@/data/projects";
+import { getProject, getProjects, type Project } from "@/data/projects";
 import { findTool } from "@/data/stack";
 import { ToolMark } from "@/components/layout/tool-mark";
 import { architectureDiagrams } from "@/components/project/architecture";
 import { ProjectChart } from "@/components/project/project-chart";
 import { ProjectGallery } from "@/components/project/project-gallery";
+import { alternates, localePath } from "@/i18n/lang";
+import { getLang } from "@/i18n/server";
+import { ui } from "@/i18n/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return getProjects("en").map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getLang();
+  const project = getProject(lang, slug);
   if (!project) return {};
   return {
     title: project.title,
     description: project.line,
+    alternates: alternates(lang, `/projects/${slug}`),
   };
 }
-
-const parts = [
-  "Overview",
-  "Problem",
-  "Objective",
-  "Data",
-  "Methodology",
-  "Process",
-  "Results",
-  "Technologies",
-];
 
 /**
  * Same eight parts for every project, so a reader who opened one knows where
@@ -45,16 +39,19 @@ const parts = [
  */
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getLang();
+  const project = getProject(lang, slug);
   if (!project) notFound();
 
+  const projects = getProjects(lang);
+  const t = ui[lang].project;
   const [cover, ...screenshots] = project.images;
   const Architecture = architectureDiagrams[project.slug];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const facts = [
-    { label: "My part", value: project.myPart },
-    { label: "Team", value: project.team },
-    { label: "Course", value: project.course },
+    { label: t.myPart, value: project.myPart },
+    { label: t.team, value: project.team },
+    { label: t.course, value: project.course },
   ].filter((f) => f.value);
   // Short points read better side by side; sentences need the full line.
   const shortPoints = project.methodology.points.every((p) => p.length < 40);
@@ -63,8 +60,8 @@ export default async function ProjectPage({ params }: Props) {
     <article>
       <header className="case-hero">
         <div className="wrap">
-          <Link href="/#projects" className="case-back">
-            All projects
+          <Link href={localePath(lang, "/#projects")} className="case-back">
+            {t.all}
           </Link>
           <div className="case-head">
             <div>
@@ -80,9 +77,13 @@ export default async function ProjectPage({ params }: Props) {
               ))}
               {project.repos.length > 0 && (
                 <div>
-                  <dt>Code</dt>
+                  <dt>{t.code}</dt>
                   <dd>
-                    <RepoLinks repos={project.repos} className="button-light" />
+                    <RepoLinks
+                      repos={project.repos}
+                      label={t.github}
+                      className="button-light"
+                    />
                   </dd>
                 </div>
               )}
@@ -113,33 +114,33 @@ export default async function ProjectPage({ params }: Props) {
       {cover && <div className="case-screen-space" aria-hidden="true" />}
 
       <div className="wrap case">
-        <nav aria-label="On this page" className="case-index">
-          {parts.map((part) => (
-            <a key={part} href={`#${part.toLowerCase()}`}>
-              {part}
+        <nav aria-label={t.index} className="case-index">
+          {Object.entries(t.parts).map(([id, label]) => (
+            <a key={id} href={`#${id}`}>
+              {label}
             </a>
           ))}
         </nav>
 
         <div className="case-body">
           <section id="overview">
-            <h2>Overview</h2>
+            <h2>{t.parts.overview}</h2>
             <p>{project.overview}</p>
           </section>
 
           <section id="problem">
-            <h2>Problem</h2>
+            <h2>{t.parts.problem}</h2>
             <p>{project.problem}</p>
           </section>
 
           <section id="objective">
-            <h2>Objective</h2>
+            <h2>{t.parts.objective}</h2>
             <p>{project.objective}</p>
           </section>
 
           <section id="data">
-            <h2>Data</h2>
-            {project.data.facts && (
+            <h2>{t.parts.data}</h2>
+            {project.data.facts && project.data.facts.length > 0 && (
               <dl className="case-numbers">
                 {project.data.facts.map((f) => (
                   <div key={f.label}>
@@ -153,7 +154,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section id="methodology">
-            <h2>Methodology</h2>
+            <h2>{t.parts.methodology}</h2>
             <p>{project.methodology.text}</p>
             <ul
               className={
@@ -168,7 +169,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section id="process">
-            <h2>Process</h2>
+            <h2>{t.parts.process}</h2>
             <ol className="steps">
               {project.process.map((step) => (
                 <li key={step.title}>
@@ -179,30 +180,34 @@ export default async function ProjectPage({ params }: Props) {
             </ol>
             {Architecture && (
               <>
-                <h3>How the parts connect</h3>
-                <Architecture />
+                <h3>{t.architecture}</h3>
+                <Architecture lang={lang} />
               </>
             )}
             {screenshots.length > 0 && (
               <>
-                <h3>Screens</h3>
-                <p>The interface is in Spanish.</p>
-                <ProjectGallery images={screenshots} />
+                <h3>{t.screens}</h3>
+                {t.screensNote && <p>{t.screensNote}</p>}
+                <ProjectGallery lang={lang} images={screenshots} />
               </>
             )}
           </section>
 
           <section id="results">
-            <h2>Results</h2>
+            <h2>{t.parts.results}</h2>
             {project.results.charts?.map((chart) => (
-              <ProjectChart key={chart.title} chart={chart} />
+              <ProjectChart
+                key={chart.title}
+                chart={chart}
+                numbers={t.numbers}
+              />
             ))}
             <ul className="case-points">
               {project.results.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <h3>Limits</h3>
+            <h3>{t.limits}</h3>
             <ul className="case-points">
               {project.limitations.map((limit) => (
                 <li key={limit}>{limit}</li>
@@ -211,12 +216,12 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section id="technologies">
-            <h2>Technologies</h2>
+            <h2>{t.parts.technologies}</h2>
             <div className="chips">
               {project.technologies.map((name) => {
                 const tool = findTool(name);
                 return tool ? (
-                  <Link key={name} href="/#stack" className="chip">
+                  <Link key={name} href={localePath(lang, "/#stack")} className="chip">
                     <ToolMark tool={tool} />
                     {name}
                   </Link>
@@ -229,17 +234,24 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             {project.repos.length > 0 && (
               <div className="actions">
-                <RepoLinks repos={project.repos} className="button-solid" />
+                <RepoLinks
+                  repos={project.repos}
+                  label={t.github}
+                  className="button-solid"
+                />
               </div>
             )}
           </section>
 
-          <nav aria-label="More projects" className="case-next">
-            <Link href="/#projects" className="button">
-              All projects
+          <nav aria-label={t.more} className="case-next">
+            <Link href={localePath(lang, "/#projects")} className="button">
+              {t.all}
             </Link>
-            <Link href={`/projects/${next.slug}`} className="button">
-              Next: {next.title}
+            <Link
+              href={localePath(lang, `/projects/${next.slug}`)}
+              className="button"
+            >
+              {t.next(next.title)}
             </Link>
           </nav>
         </div>
@@ -250,9 +262,11 @@ export default async function ProjectPage({ params }: Props) {
 
 function RepoLinks({
   repos,
+  label,
   className,
 }: {
-  repos: (typeof projects)[number]["repos"];
+  repos: Project["repos"];
+  label: string;
   className: string;
 }) {
   return repos.map((repo) => (
@@ -263,7 +277,7 @@ function RepoLinks({
       rel="noopener noreferrer"
       className={`button ${className}`}
     >
-      {repo.label}
+      {label}
     </a>
   ));
 }

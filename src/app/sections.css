@@ -91,7 +91,8 @@
   gap: 0.25rem;
 }
 .site-nav a,
-.site-cv {
+.site-cv,
+.site-lang {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -123,7 +124,8 @@ html:not([data-theme="light"]) .to-dark {
 }
 .site-nav a:hover,
 .site-nav a[aria-current],
-.site-cv:hover {
+.site-cv:hover,
+.site-lang:hover {
   color: var(--color-accent);
   text-decoration: underline 2px;
   text-underline-offset: 6px;

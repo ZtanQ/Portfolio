@@ -4,23 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+import { localePath, routeOf, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 import { ThemeToggle } from "./theme-toggle";
-
-const sections = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "stack", label: "Stack" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-];
 
 /**
  * The five home sections are the navigation, from any page. On the home page
  * the link of the section in view is marked; the progress bar is CSS only.
  */
-export function SiteHeader() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const t = ui[lang].header;
+  const route = routeOf(usePathname());
+  const isHome = route === "/";
   const [inView, setInView] = useState("about");
 
   useEffect(() => {
@@ -34,7 +29,7 @@ export function SiteHeader() {
       },
       { rootMargin: "-33% 0px -66% 0px" },
     );
-    for (const { id } of sections) {
+    for (const id of Object.keys(ui.en.header.sections)) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }
@@ -43,21 +38,26 @@ export function SiteHeader() {
 
   const current = isHome
     ? inView
-    : pathname.startsWith("/projects/")
+    : route.startsWith("/projects/")
       ? "projects"
       : null;
+  const other: Lang = lang === "en" ? "es" : "en";
+  // Same page in the other language and, on the home page, same section.
+  const otherHref =
+    localePath(other, route) +
+    (isHome && inView !== "about" ? `#${inView}` : "");
 
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href="/" className="site-name">
+        <Link href={localePath(lang, "/")} className="site-name">
           {site.name}
         </Link>
-        <nav aria-label="Sections" className="site-nav">
-          {sections.map(({ id, label }) => (
+        <nav aria-label={t.label} className="site-nav">
+          {Object.entries(t.sections).map(([id, label]) => (
             <Link
               key={id}
-              href={`/#${id}`}
+              href={localePath(lang, `/#${id}`)}
               aria-current={id === current ? "true" : undefined}
             >
               {label}
@@ -70,10 +70,16 @@ export function SiteHeader() {
               CV
             </a>
           )}
-          <ThemeToggle
-            toLight="Switch to light mode"
-            toDark="Switch to dark mode"
-          />
+          {/* A full load, so nothing on the page stays in the old language. */}
+          <a
+            href={otherHref}
+            lang={other}
+            hrefLang={other}
+            className="site-lang"
+          >
+            {other === "es" ? "Español" : "English"}
+          </a>
+          <ThemeToggle toLight={t.toLight} toDark={t.toDark} />
         </div>
       </div>
       <div className="progress" aria-hidden="true" />

@@ -1,3 +1,6 @@
+import type { Lang } from "@/i18n/lang";
+import { pagesEs } from "./experience.es";
+
 /**
  * Pages of the tablet, each one from the oldest entry to the newest.
  *
@@ -21,7 +24,7 @@ const certificate = (file: string) => ({
   href: `/certificates/${file}.webp`,
 });
 
-export const pages: readonly Page[] = [
+const pagesEn: readonly Page[] = [
   {
     label: "Education",
     entries: [
@@ -133,3 +136,8 @@ export const pages: readonly Page[] = [
     ],
   },
 ];
+
+export const pages: Record<Lang, readonly Page[]> = {
+  en: pagesEn,
+  es: pagesEs,
+};

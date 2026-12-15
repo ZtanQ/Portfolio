@@ -1,17 +1,19 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { site, siteText } from "@/data/site";
 import { socials } from "@/data/socials";
+import { localePath, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
-export function SiteFooter() {
+export function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <p>
-          {site.name}, {site.location}, {new Date().getFullYear()}
+          {site.name}, {siteText[lang].location}, {new Date().getFullYear()}
         </p>
         <ul>
           <li>
-            <Link href="/writing">Writing</Link>
+            <Link href={localePath(lang, "/writing")}>{ui[lang].writing}</Link>
           </li>
           {socials.map((s) => (
             <li key={s.label}>
@@ -22,7 +24,7 @@ export function SiteFooter() {
                   rel: "noopener noreferrer",
                 })}
               >
-                {s.label}
+                {s.href.startsWith("mailto:") ? ui[lang].email : s.label}
               </a>
             </li>
           ))}

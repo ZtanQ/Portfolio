@@ -1,20 +1,23 @@
 import Image from "next/image";
-import { site } from "@/data/site";
+import { site, siteText } from "@/data/site";
+import type { Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
-export function AboutSection() {
+export function AboutSection({ lang }: { lang: Lang }) {
+  const t = ui[lang].about;
   return (
-    <section id="about" aria-label="About me" className="wrap about">
+    <section id="about" aria-label={t.label} className="wrap about">
       <div className="about-text">
         <h1>{site.name}</h1>
-        <p className="about-role">{site.headline}</p>
-        <p className="lead">{site.intro}</p>
+        <p className="about-role">{siteText[lang].headline}</p>
+        <p className="lead">{siteText[lang].intro}</p>
         <div className="actions">
           <a href="#projects" className="button button-solid">
-            See the projects
+            {t.projects}
           </a>
           {site.cvAvailable && (
             <a href={site.cvPath} className="button">
-              Download CV
+              {t.cv}
             </a>
           )}
         </div>
@@ -22,7 +25,7 @@ export function AboutSection() {
 
       <Image
         src="/img/gabriel-reyna-lentes.webp"
-        alt="Gabriel Reyna in glasses, a white shirt and a dark coat, hands in the pockets, with a garden behind."
+        alt={t.photo}
         width={1200}
         height={1500}
         sizes="(min-width: 720px) 36vw, 90vw"

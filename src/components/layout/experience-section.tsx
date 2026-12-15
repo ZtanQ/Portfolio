@@ -2,13 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { pages, type Entry } from "@/data/experience";
+import type { Entry, Page } from "@/data/experience";
+import { localePath, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
 /**
  * A tablet with one page per category. Every page is in the HTML and the
  * inactive ones are hidden, so the content doesn't depend on a click to exist.
  */
-export function ExperienceSection() {
+export function ExperienceSection({
+  lang,
+  pages,
+}: {
+  lang: Lang;
+  pages: readonly Page[];
+}) {
+  const t = ui[lang].experience;
   const [active, setActive] = useState(0);
   const turn = (step: number) =>
     setActive((i) => (i + step + pages.length) % pages.length);
@@ -22,7 +31,7 @@ export function ExperienceSection() {
       <div className="wrap section">
         <div className="section-head">
           <h2 id="experience-title" className="title">
-            Experience and education
+            {t.title}
           </h2>
         </div>
 
@@ -30,7 +39,7 @@ export function ExperienceSection() {
           <div className="tablet-screen">
             <div
               role="group"
-              aria-label="Categories"
+              aria-label={t.categories}
               className="tablet-tabs"
             >
               {pages.map((page, i) => (
@@ -61,7 +70,11 @@ export function ExperienceSection() {
                           <h4>{entry.title}</h4>
                           <p>{entry.detail}</p>
                           {entry.link && (
-                            <EntryLink title={entry.title} link={entry.link} />
+                            <EntryLink
+                              lang={lang}
+                              title={entry.title}
+                              link={entry.link}
+                            />
                           )}
                         </div>
                       </article>
@@ -76,13 +89,11 @@ export function ExperienceSection() {
                   className="button"
                   onClick={() => turn(-1)}
                 >
-                  Previous
+                  {t.previous}
                 </button>
-                <span>
-                  Page {active + 1} of {pages.length}
-                </span>
+                <span>{t.page(active + 1, pages.length)}</span>
                 <button type="button" className="button" onClick={() => turn(1)}>
-                  Next
+                  {t.next}
                 </button>
               </div>
             </div>
@@ -94,9 +105,11 @@ export function ExperienceSection() {
 }
 
 function EntryLink({
+  lang,
   title,
   link,
 }: {
+  lang: Lang;
   title: string;
   link: NonNullable<Entry["link"]>;
 }) {
@@ -107,7 +120,7 @@ function EntryLink({
     </>
   );
   return link.href.startsWith("/writing") ? (
-    <Link href={link.href}>{text}</Link>
+    <Link href={localePath(lang, link.href)}>{text}</Link>
   ) : (
     <a href={link.href} target="_blank" rel="noopener noreferrer">
       {text}

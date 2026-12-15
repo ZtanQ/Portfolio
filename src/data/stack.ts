@@ -1,4 +1,6 @@
-import { projects } from "./projects";
+import type { Lang } from "@/i18n/lang";
+import { getProjects } from "./projects";
+import { groupsEs, toolsEs } from "./stack.es";
 
 /**
  * Every tool here points at something that proves it was used: one or more
@@ -171,16 +173,37 @@ const source: readonly { label: string; tools: readonly ToolSource[] }[] = [
   },
 ];
 
-export const stack: readonly ToolGroup[] = source.map((group) => ({
-  label: group.label,
-  tools: group.tools.map((tool) => ({
-    ...tool,
-    projects: projects
-      .filter((p) => tool.name === "Git" || p.technologies.includes(tool.name))
-      .map((p) => ({ slug: p.slug, title: p.title, src: p.images[0]?.src })),
-  })),
-}));
+function translate(group: (typeof source)[number]): (typeof source)[number] {
+  const label = groupsEs[group.label];
+  if (!label) throw new Error(`stack.es.ts: missing "${group.label}"`);
+  return {
+    label,
+    tools: group.tools.map((tool) => {
+      const text = toolsEs[tool.name];
+      if (!text) throw new Error(`stack.es.ts: missing "${tool.name}"`);
+      return { ...tool, ...text };
+    }),
+  };
+}
 
-export function findTool(name: string): Tool | undefined {
-  return stack.flatMap((g) => g.tools).find((t) => t.name === name);
+export function getStack(lang: Lang): readonly ToolGroup[] {
+  const projects = getProjects(lang);
+  return (lang === "es" ? source.map(translate) : source).map((group) => ({
+    label: group.label,
+    tools: group.tools.map((tool) => ({
+      ...tool,
+      projects: projects
+        .filter(
+          (p) => tool.name === "Git" || p.technologies.includes(tool.name),
+        )
+        .map((p) => ({ slug: p.slug, title: p.title, src: p.images[0]?.src })),
+    })),
+  }));
+}
+
+/** Only the mark of the tool: its name is the same in both languages. */
+export function findTool(
+  name: string,
+): Pick<Tool, "logo" | "monogram"> | undefined {
+  return source.flatMap((g) => g.tools).find((t) => t.name === name);
 }

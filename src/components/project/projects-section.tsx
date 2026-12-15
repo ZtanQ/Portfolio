@@ -5,9 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Screen } from "@/data/projects";
 import type { ToolGroup } from "@/data/stack";
+import { localePath, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 import { useToolFilter } from "./tool-filter";
 
 type Props = {
+  lang: Lang;
   screens: readonly Screen[];
   groups: readonly ToolGroup[];
   otherWork: readonly { slug: string; title: string; line: string }[];
@@ -26,18 +29,20 @@ const sizes: Record<Screen["size"], string> = {
  * Title and category are always visible; results stay on the project page.
  * The one-line description slides over the screen on hover or focus.
  */
-export function ProjectsSection({ screens, groups, otherWork }: Props) {
+export function ProjectsSection({ lang, screens, groups, otherWork }: Props) {
+  const t = ui[lang].gallery;
   const { tool, setTool } = useToolFilter();
   const lit = tool
     ? groups
         .flatMap((g) => g.tools)
-        .find((t) => t.name === tool)
+        .find((item) => item.name === tool)
         ?.projects.map((p) => p.slug)
     : undefined;
 
   const render = (screen: Screen) => (
     <ScreenLink
       key={screen.slug}
+      lang={lang}
       screen={screen}
       off={lit ? !lit.includes(screen.slug) : false}
     />
@@ -50,14 +55,14 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
           {tool && (
             <div className="filter-note">
               <span>
-                Lit screens use <strong>{tool}</strong>
+                {t.lit} <strong>{tool}</strong>
               </span>
               <button
                 type="button"
                 className="button button-light"
                 onClick={() => setTool(null)}
               >
-                Show all projects
+                {t.showAll}
               </button>
             </div>
           )}
@@ -65,11 +70,10 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
 
         <div className="section-head">
           <h2 id="projects-title" className="title">
-            Featured projects
+            {t.title}
           </h2>
           <p className="lead">
-            Seven projects, each one on its own screen. Open any of them to
-            see the data, the method and the result.
+            {t.lead}
           </p>
         </div>
 
@@ -79,7 +83,7 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
             <div className="watcher">
               <Image
                 src="/img/gabriel-reyna-back.webp"
-                alt="Gabriel Reyna from behind, sitting in a desk chair and looking at the screens."
+                alt={t.watcher}
                 width={618}
                 height={1400}
                 sizes="16rem"
@@ -90,21 +94,21 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
         </div>
 
         <div className="other-work">
-          <h3>Other work</h3>
+          <h3>{t.other}</h3>
           <ul>
             {otherWork.map((p) => (
               <li key={p.slug}>
                 <strong>{p.title}</strong>
                 {p.line}
                 <br />
-                <Link href={`/projects/${p.slug}`}>
-                  Open {p.title}
+                <Link href={localePath(lang, `/projects/${p.slug}`)}>
+                  {t.openTitle(p.title)}
                 </Link>
               </li>
             ))}
             <li>
-              <strong>Crypto price loading</strong>
-              Loads about 7,500 CSV files in parallel. Python and Pandas.
+              <strong>{t.crypto.title}</strong>
+              {t.crypto.line}
             </li>
           </ul>
         </div>
@@ -113,11 +117,19 @@ export function ProjectsSection({ screens, groups, otherWork }: Props) {
   );
 }
 
-function ScreenLink({ screen, off }: { screen: Screen; off: boolean }) {
+function ScreenLink({
+  lang,
+  screen,
+  off,
+}: {
+  lang: Lang;
+  screen: Screen;
+  off: boolean;
+}) {
   const id = `screen-${screen.slug}`;
   return (
     <Link
-      href={`/projects/${screen.slug}`}
+      href={localePath(lang, `/projects/${screen.slug}`)}
       aria-labelledby={id}
       aria-describedby={`${id}-line`}
       className={`screen screen-${screen.size}${off ? " screen-off" : ""}`}
@@ -134,7 +146,7 @@ function ScreenLink({ screen, off }: { screen: Screen; off: boolean }) {
         </ViewTransition>
         <span className="screen-over" aria-hidden="true">
           {screen.line}
-          <b>Open project</b>
+          <b>{ui[lang].gallery.open}</b>
         </span>
       </span>
       <div className="screen-text">

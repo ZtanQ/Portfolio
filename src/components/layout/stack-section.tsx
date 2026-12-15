@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ToolGroup } from "@/data/stack";
+import { localePath, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 import { useToolFilter } from "@/components/project/tool-filter";
 import { ToolMark } from "./tool-mark";
 
@@ -14,7 +16,14 @@ const SHOWN = 3;
  * The stack as a conversation: pick a tool and the phone answers what it is,
  * where it was used and in which projects. No percentages.
  */
-export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
+export function StackSection({
+  lang,
+  groups,
+}: {
+  lang: Lang;
+  groups: readonly ToolGroup[];
+}) {
+  const t = ui[lang].stack;
   const { setTool } = useToolFilter();
   const [name, setName] = useState(groups[0].tools[0].name);
 
@@ -30,10 +39,10 @@ export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
     >
       <div className="section-head">
         <h2 id="stack-title" className="title">
-          Tech stack
+          {t.title}
         </h2>
         <p className="lead">
-          Pick a tool to see what it is and where I used it.
+          {t.lead}
         </p>
       </div>
 
@@ -43,16 +52,16 @@ export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
             <div key={g.label} className="tool-group">
               <h3>{g.label}</h3>
               <div className="chips">
-                {g.tools.map((t) => (
+                {g.tools.map((item) => (
                   <button
-                    key={t.name}
+                    key={item.name}
                     type="button"
                     className="chip"
-                    aria-pressed={t.name === name}
-                    onClick={() => setName(t.name)}
+                    aria-pressed={item.name === name}
+                    onClick={() => setName(item.name)}
                   >
-                    <ToolMark tool={t} />
-                    {t.name}
+                    <ToolMark tool={item} />
+                    {item.name}
                   </button>
                 ))}
               </div>
@@ -72,14 +81,14 @@ export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
             <div className="thread" aria-live="polite">
               {/* The key restarts the messages when the tool changes. */}
               <div key={tool.name} className="thread-messages">
-                <p className="message message-out">What is it?</p>
+                <p className="message message-out">{t.what}</p>
                 <p className="message message-in">{tool.what}</p>
-                <p className="message message-out">Where did you use it?</p>
+                <p className="message message-out">{t.how}</p>
                 <p className="message message-in">{tool.how}</p>
                 {tool.projects.slice(0, SHOWN).map((p) => (
                   <Link
                     key={p.slug}
-                    href={`/projects/${p.slug}`}
+                    href={localePath(lang, `/projects/${p.slug}`)}
                     className="attachment"
                   >
                     {p.src && (
@@ -100,7 +109,7 @@ export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
                   </a>
                 )}
                 {hidden > 0 && (
-                  <p className="thread-more">and {hidden} more</p>
+                  <p className="thread-more">{t.more(hidden)}</p>
                 )}
                 {tool.projects.some((p) => p.src) && (
                   <a
@@ -108,7 +117,7 @@ export function StackSection({ groups }: { groups: readonly ToolGroup[] }) {
                     className="button"
                     onClick={() => setTool(tool.name)}
                   >
-                    Light up these projects
+                    {t.light}
                   </a>
                 )}
               </div>
