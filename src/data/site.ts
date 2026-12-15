@@ -4,17 +4,20 @@
  */
 export const site = {
   name: "Gabriel Reyna",
-  role: "Data & Machine Learning",
+  role: "Data Science and Data Analytics",
   location: "Lima, Peru",
 
   // Vercel default domain. Swap here if a custom domain is set up later.
   url: "https://portfolio-ztanq.vercel.app",
 
   description:
-    "Portfolio of applied machine learning and data analysis projects, focused on methodological decisions, results with numbers, and stated limitations.",
+    "Data science and data analytics projects by Gabriel Reyna: the data, the method, the result and the limits of each one.",
 
-  tagline:
-    "Computer Science student working with data. I train models, build dashboards, and document why things work — and why sometimes they don't.",
+  headline:
+    "Computer Science student working in data science and data analytics",
+
+  intro:
+    "I work on the step between a dataset and a decision: cleaning the data, modeling it and showing the result so someone can use it. So far that has meant stock forecasts for a children’s shelter, food waste in home kitchens and apartment prices in Lima.",
 
   /**
    * Flip to true once the PDF is actually in public/cv/. While false, the
