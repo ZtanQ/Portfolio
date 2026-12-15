@@ -1,3 +1,41 @@
+import type { Lang } from "@/i18n/lang";
+
+const en = {
+  title: "Container diagram of the Career Assessment Platform",
+  description:
+    "A student uses an Angular single-page application, which calls a Spring Boot REST API over HTTPS with a bearer token. The API reads and writes a PostgreSQL database through Spring Data JPA.",
+  student: "Student",
+  interceptor: "An HTTP interceptor attaches the token to every request.",
+  https: "HTTPS, JSON, bearer token",
+  port: "Spring Boot, port 8080",
+  layers: "Controller, service and repository layers, with a JWT",
+  filter: "filter in front of the routes.",
+  jdbc: "JDBC, through Spring Data JPA",
+  entities: "user, assessment, career",
+  schema:
+    "Schema and seed data versioned as SQL; credentials from the environment.",
+  note:
+    "The Compose file provisions the database and nothing else, so the API runs against a containerized PostgreSQL rather than inside one. Enough for a course project, and one of the reasons it never went further.",
+};
+
+const es: typeof en = {
+  title:
+    "Diagrama de contenedores de la plataforma de orientación vocacional",
+  description:
+    "Un estudiante usa una aplicación de una sola página en Angular, que llama a una API REST en Spring Boot por HTTPS con un token. La API lee y escribe en una base PostgreSQL mediante Spring Data JPA.",
+  student: "Estudiante",
+  interceptor: "Un interceptor HTTP agrega el token a cada solicitud.",
+  https: "HTTPS, JSON, token",
+  port: "Spring Boot, puerto 8080",
+  layers: "Capas de controlador, servicio y repositorio, con un filtro",
+  filter: "JWT delante de las rutas.",
+  jdbc: "JDBC, mediante Spring Data JPA",
+  entities: "usuario, evaluación, carrera",
+  schema: "Esquema y datos iniciales en SQL; credenciales desde el entorno.",
+  note:
+    "El archivo de Compose levanta solo la base de datos, así que la API corre contra un PostgreSQL en contenedor y no dentro de uno. Suficiente para un proyecto de curso, y una de las razones por las que no pasó de ahí.",
+};
+
 /**
  * Career Assessment Platform — container view (C4 level 2).
  *
@@ -17,7 +55,8 @@
  * of the page it sits on, not an export from a diagramming tool. `stroke` and
  * `fill` use `currentColor`, so both themes work without a second copy.
  */
-export function VocatioArchitecture() {
+export function VocatioArchitecture({ lang }: { lang: Lang }) {
+  const t = lang === "es" ? es : en;
   return (
     <>
       <svg
@@ -27,12 +66,10 @@ export function VocatioArchitecture() {
         aria-labelledby="vocatio-arch-title vocatio-arch-desc"
       >
         <title id="vocatio-arch-title">
-          Container diagram of the Career Assessment Platform
+          {t.title}
         </title>
         <desc id="vocatio-arch-desc">
-          A student uses an Angular single-page application, which calls a
-          Spring Boot REST API over HTTPS with a bearer token. The API reads and
-          writes a PostgreSQL database through Spring Data JPA.
+          {t.description}
         </desc>
 
         <defs>
@@ -97,7 +134,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Student
+          {t.student}
         </text>
 
         {/* Front end */}
@@ -126,7 +163,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          An HTTP interceptor attaches the token to every request.
+          {t.interceptor}
         </text>
 
         {/* Edge label */}
@@ -137,7 +174,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          HTTPS, JSON, bearer token
+          {t.https}
         </text>
 
         {/* API */}
@@ -157,7 +194,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          Spring Boot, port 8080
+          {t.port}
         </text>
         <text
           x="40"
@@ -166,7 +203,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Controller, service and repository layers, with a JWT
+          {t.layers}
         </text>
         <text
           x="40"
@@ -175,7 +212,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          filter in front of the routes.
+          {t.filter}
         </text>
 
         {/* Edge label */}
@@ -186,7 +223,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          JDBC, through Spring Data JPA
+          {t.jdbc}
         </text>
 
         {/* Database */}
@@ -206,7 +243,7 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          user, assessment, career
+          {t.entities}
         </text>
         <text
           x="40"
@@ -215,14 +252,11 @@ export function VocatioArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Schema and seed data versioned as SQL; credentials from the
-          environment.
+          {t.schema}
         </text>
       </svg>
       <p className="mt-4 text-small text-ink-muted">
-        The Compose file provisions the database and nothing else, so the API
-        runs against a containerized PostgreSQL rather than inside one. Enough
-        for a course project, and one of the reasons it never went further.
+        {t.note}
       </p>
     </>
   );

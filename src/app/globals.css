@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
-/* Design system — see instrucciones.md.
- * Every value here has a reason. Don't add tokens without one. */
+/* Design system — see instrucciones.md §7.
+ * Every value here has a reason. Don't add tokens without one.
+ * Larger pieces (screens, phone, tablet, project page) live in sections.css. */
 @theme {
-  /* Color — light mode. Contrast ratios verified against --color-paper. */
-  --color-paper: #f8f6f0;
-  --color-ink: #1a1a1a;        /* 16.10:1  AAA */
-  --color-ink-muted: #6b6b6b;  /*  4.93:1  AA  */
-  --color-rule: #d6d0c0;       /* hairline, not text */
-  --color-accent: #14304a;     /* 12.53:1  AAA — navigation only */
-  --color-signal: #8a6410;     /*  4.97:1  AA  — data only */
-  --color-signal-lg: #b4841e;  /*  3.10:1  large numerals only (24px+) */
+  /* Dark is the default and light is the visitor's choice, below. Ratios are
+   * measured against --color-paper unless noted. */
+  --color-paper: #211d18;
+  --color-card: #2c2721;       /* screens of the phone, tablet and charts */
+  --color-tint: #393127;       /* band behind the tablet, chat replies */
+  --color-selected: #54401a;   /* chosen tool */
+  --color-ink: #f3ecdf;        /* 14.26:1 AAA */
+  --color-ink-muted: #c2b7a4;  /*  8.46:1 AAA, 6.46:1 on tint */
+  --color-rule: #453d32;       /* hairline, not text */
+  --color-accent: #f3c37a;     /* 10.29:1 AAA, links and highlighted marks */
+  --color-signal-lg: #d99a2e;  /*  6.87:1, shapes only: progress, focus, steps */
+  --color-mark: #8f7a50;       /*  3.57:1 on card; a chart mark always has its value in text */
+
+  /* Sections that are dark in both themes: projects, project header, footer.
+   * Against --color-night. */
+  --color-night: #14110d;
+  --color-night-ink: #f7f3ea;     /* 17.00:1 AAA */
+  --color-night-rule: #4a4238;
+  --color-night-muted: #c9bfae;   /* 10.35:1 AAA */
+  --color-night-signal: #f3c37a;  /* 11.56:1 AAA, figures and links */
 
   /* Type families. next/font defines the --font-* vars in layout.tsx. */
-  --font-display: var(--font-fraunces), ui-serif, serif;
-  --font-body: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-body: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Type scale. Calibrated for English, which runs shorter than Spanish.
-   * Newsreader renders small for its nominal size, hence 18px body. */
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.02em;
@@ -29,53 +38,62 @@
   --text-section--line-height: 1.15;
   --text-section--letter-spacing: -0.01em;
 
-  --text-card: 1.25rem;
+  --text-card: 1.375rem;
   --text-card--line-height: 1.25;
 
-  --text-body: 1.125rem;
-  --text-body--line-height: 1.65;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
 
-  --text-small: 0.9375rem;
+  --text-small: 1rem;
   --text-small--line-height: 1.55;
 
-  --text-meta: 0.8125rem;
+  --text-meta: 0.875rem;
   --text-meta--line-height: 1.4;
 
-  --text-figure: 2rem;
-  --text-figure--line-height: 1;
-  --text-figure--letter-spacing: -0.01em;
-
-  /* Radii — near-square. Notebook, not SaaS. */
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-
-  /* Photographs and screenshots, and only those. The 2-4px ceiling above is
-   * there to stop panels and cards from reading as SaaS chrome; an image is
-   * already a soft shape, and at these sizes a hairline square frame reads as
-   * a clipping, not as a frame. One token so the value stays in one place. */
-  --radius-image: 12px;
-
-  /* Measure for prose. ~68 characters at 18px Newsreader. */
+  /* Measure for prose. */
   --measure: 40rem;
 }
 
-/* Dark mode. All ratios verified AAA against dark --color-paper. */
-.dark {
-  --color-paper: #10171f;
-  --color-ink: #e8e4da;        /* 14.21:1 */
-  --color-ink-muted: #9aa4b0;  /*  7.14:1 */
-  --color-rule: #253242;
-  --color-accent: #7db4e1;     /*  8.15:1 */
-  --color-signal: #e6b563;     /*  9.58:1 */
-  --color-signal-lg: #e6b563;
+/* Set on <html> by the button in the header and, on load, by the script in
+ * layout.tsx. Without the attribute the page is dark. */
+[data-theme="light"] {
+  --color-paper: #f7f3ea;
+  --color-card: #fffdf8;
+  --color-tint: #efe7d7;
+  --color-selected: #f3dcae;
+  --color-ink: #1c1915;        /* 15.81:1 AAA */
+  --color-ink-muted: #5d5345;  /*  6.80:1 AA, 6.13:1 on tint */
+  --color-rule: #ddd3c0;
+  --color-accent: #7a4a06;     /*  6.75:1 AA */
+  --color-signal-lg: #b8790f;  /*  3.28:1, shapes only */
+  --color-mark: #b39a6b;       /*  2.67:1 on card */
+  --color-night: #1c1915;      /* night-muted 9.63:1, night-signal 10.76:1 */
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Room for the sticky header when jumping to a section. */
+  scroll-padding-top: 5rem;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* The section links take a second row here. */
+@media (max-width: 1080px) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -83,18 +101,12 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.65;
-  font-feature-settings: "kern", "liga";
+  line-height: 1.55;
 }
 
 /* Tabular figures for numerals that sit in a column. */
 .tabular {
   font-variant-numeric: tabular-nums;
-}
-
-/* Old-style figures read better inside running serif prose. */
-.oldstyle {
-  font-variant-numeric: oldstyle-nums;
 }
 
 ::selection {
@@ -104,7 +116,7 @@ body {
 
 /* Never removed. 3px offset keeps the ring clear of the glyphs. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-signal-lg);
   outline-offset: 3px;
 }
 
@@ -115,4 +127,9 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The amber ring falls under 3:1 on the tinted band. */
+.desk :focus-visible {
+  outline-color: var(--color-accent);
 }

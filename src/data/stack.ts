@@ -1,124 +1,209 @@
+import type { Lang } from "@/i18n/lang";
+import { getProjects } from "./projects";
+import { groupsEs, toolsEs } from "./stack.es";
+
 /**
- * The hero's core claim: every technology listed here links to something
- * that proves I used it. If a tool has no evidence, it doesn't belong on
- * this list — that's the whole point of the section.
- *
- * `href` points either at a project page or at a section of the home page.
+ * Every tool here points at something that proves it was used: one or more
+ * projects, or a job. If a tool has no evidence, it stays out of the list.
+ * Related projects come from each project's `technologies`, so the phone, the
+ * gallery filter and the project pages always agree.
  */
-export type StackItem = {
+export type RelatedProject = { slug: string; title: string; src?: string };
+
+export type Tool = {
   name: string;
-  href: string;
-  /** Short phrase naming the evidence, used as the link's accessible name. */
-  evidence: string;
-  /**
-   * Shown in the hero, above the fold. Four at most: the ones a recruiter
-   * filters on. The full list still lives further down the page — this is a
-   * shortcut to it, not a second, competing list.
-   */
-  core?: true;
+  /** File in public/logos. Tools without an official logo use `monogram`. */
+  logo?: string;
+  monogram?: string;
+  what: string;
+  how: string;
+  projects: readonly RelatedProject[];
+  /** Evidence outside the projects. */
+  elsewhere?: string;
 };
 
-export type StackGroup = {
-  label: string;
-  items: readonly StackItem[];
-};
+export type ToolGroup = { label: string; tools: readonly Tool[] };
 
-export const stack: readonly StackGroup[] = [
+type ToolSource = Omit<Tool, "projects">;
+
+const source: readonly { label: string; tools: readonly ToolSource[] }[] = [
   {
-    label: "Machine learning",
-    items: [
+    label: "Programming Languages",
+    tools: [
       {
         name: "Python",
-        href: "/projects/aldimi-predict",
-        evidence: "used across every modeling project",
-        core: true,
-      },
-      {
-        name: "scikit-learn",
-        href: "/projects/ski-recommender",
-        evidence: "clustering and model selection in the recommender",
-        core: true,
-      },
-      {
-        name: "XGBoost",
-        href: "/projects/aldimi-predict",
-        evidence: "clinical risk classifier in ALDIMI Predict",
-      },
-      {
-        name: "SHAP",
-        href: "/projects/aldimi-predict",
-        evidence: "per-prediction explanations in ALDIMI Predict",
-      },
-      {
-        name: "OpenCV",
-        href: "/projects/fruitguard",
-        evidence: "feature extraction in FruitGuard",
-      },
-    ],
-  },
-  {
-    label: "Data",
-    items: [
-      {
-        name: "Polars",
-        href: "/projects/smart-kitchen-intelligence",
-        evidence: "cleaning pipeline in Smart Kitchen",
-      },
-      {
-        name: "Pandas",
-        href: "/projects/smart-kitchen-intelligence",
-        evidence: "cross-validation of the cleaning pipeline",
+        logo: "python",
+        what: "A general-purpose language, and the most common one for working with data.",
+        how: "In every data project on this page, from cleaning tables to training models.",
       },
       {
         name: "SQL",
-        href: "/projects/career-assessment-platform",
-        evidence: "relational schema in the assessment platform",
-        core: true,
+        monogram: "SQL",
+        what: "The language for asking a database questions.",
+        how: "To model users, assessments and results in the Career Assessment Platform.",
       },
       {
-        name: "Tableau",
-        href: "/projects/smart-kitchen-intelligence",
-        evidence: "ten-sheet dashboard in Smart Kitchen",
-        core: true,
-      },
-      {
-        name: "Power BI",
-        href: "/#experience",
-        evidence: "recurring reports at Cirion Technologies",
+        name: "Java",
+        logo: "java",
+        what: "A language often used for large server applications.",
+        how: "For the server side of the Career Assessment Platform.",
       },
     ],
   },
   {
-    label: "Engineering",
-    items: [
+    label: "Data Analysis & Processing",
+    tools: [
       {
-        name: "Java",
-        href: "/projects/career-assessment-platform",
-        evidence: "REST API in the assessment platform",
+        name: "Polars",
+        logo: "polars",
+        what: "A Python library for working with large tables quickly.",
+        how: "For the cleaning pipeline in Smart Kitchen: 25,819 stock movements and six quality rules.",
       },
       {
-        name: "Spring Boot",
-        href: "/projects/career-assessment-platform",
-        evidence: "REST API in the assessment platform",
-      },
-      {
-        name: "Streamlit",
-        href: "/projects/aldimi-predict",
-        evidence: "delivered dashboards in ALDIMI and the recommender",
-      },
-      {
-        name: "Gradio",
-        href: "/projects/fruitguard",
-        evidence: "inference interface in FruitGuard",
+        name: "Pandas",
+        logo: "pandas",
+        what: "A Python library for working with tables.",
+        how: "To prepare the LendingClub loans, and to repeat the Smart Kitchen cleaning and confirm both versions agree.",
       },
     ],
   },
-] as const;
+  {
+    label: "Data Visualization",
+    tools: [
+      {
+        name: "Tableau",
+        logo: "tableau",
+        what: "A tool for building interactive dashboards.",
+        how: "For the Smart Kitchen dashboard: ten sheets, four key figures and a filter by household.",
+      },
+      {
+        name: "Power BI",
+        logo: "powerbi",
+        what: "Microsoft’s tool for reports and dashboards.",
+        how: "To present results during my internship at Cirion Technologies.",
+        elsewhere: "Data Analytics Intern, Cirion",
+      },
+      {
+        name: "Streamlit",
+        logo: "streamlit",
+        what: "A way to turn Python code into a web app.",
+        how: "For the ALDIMI, recommender and Lima prices apps, so people can use the models without writing code.",
+      },
+      {
+        name: "Gradio",
+        logo: "gradio",
+        what: "A quick way to give a model a screen people can try.",
+        how: "To let anyone upload a photo to FruitGuard and get an answer.",
+      },
+    ],
+  },
+  {
+    label: "Databases",
+    tools: [
+      {
+        name: "SQLite",
+        logo: "sqlite",
+        what: "A small database that lives in a single file.",
+        how: "To keep stock and patient records together behind the ALDIMI dashboard.",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "postgresql",
+        what: "A database for applications with many linked tables.",
+        how: "To store users, assessments and results in the Career Assessment Platform.",
+      },
+    ],
+  },
+  {
+    label: "Machine Learning",
+    tools: [
+      {
+        name: "scikit-learn",
+        logo: "scikitlearn",
+        what: "A Python library with the standard machine learning methods.",
+        how: "To group consumption patterns in the recommender and to train models in the Lima prices project.",
+      },
+      {
+        name: "XGBoost",
+        monogram: "XG",
+        what: "A model that combines many small decision trees.",
+        how: "To classify clinical risk in ALDIMI. Macro F1 went from 0.61 with a single tree to 0.75.",
+      },
+      {
+        name: "SHAP",
+        monogram: "SH",
+        what: "A method that shows what pushed a prediction up or down.",
+        how: "To explain each risk result in ALDIMI, because the staff need to check it.",
+      },
+      {
+        name: "OpenCV",
+        logo: "opencv",
+        what: "A library for working with images.",
+        how: "To measure color, texture and shape in FruitGuard, and to find the grid in a Kakuro photo.",
+      },
+      {
+        name: "OR-Tools",
+        monogram: "OR",
+        what: "Google’s library for problems made of rules.",
+        how: "To solve the Kakuro board once its numbers are read. 54 of 58 came out right.",
+      },
+    ],
+  },
+  {
+    label: "Tools & Platforms",
+    tools: [
+      {
+        name: "Git",
+        logo: "git",
+        what: "Keeps the history of a project’s code.",
+        how: "In every project. The project pages link to the public repositories.",
+      },
+    ],
+  },
+  {
+    label: "Web Development",
+    tools: [
+      {
+        name: "Spring Boot",
+        logo: "springboot",
+        what: "A Java framework for building web services.",
+        how: "For the API of the Career Assessment Platform.",
+      },
+    ],
+  },
+];
 
-/**
- * The four that go above the fold. Derived from the same list, so a
- * technology can never appear in the hero without its piece of evidence.
- */
-export const coreStack: readonly StackItem[] = stack
-  .flatMap((group) => group.items)
-  .filter((item) => item.core);
+function translate(group: (typeof source)[number]): (typeof source)[number] {
+  const label = groupsEs[group.label];
+  if (!label) throw new Error(`stack.es.ts: missing "${group.label}"`);
+  return {
+    label,
+    tools: group.tools.map((tool) => {
+      const text = toolsEs[tool.name];
+      if (!text) throw new Error(`stack.es.ts: missing "${tool.name}"`);
+      return { ...tool, ...text };
+    }),
+  };
+}
+
+export function getStack(lang: Lang): readonly ToolGroup[] {
+  const projects = getProjects(lang);
+  return (lang === "es" ? source.map(translate) : source).map((group) => ({
+    label: group.label,
+    tools: group.tools.map((tool) => ({
+      ...tool,
+      projects: projects
+        .filter(
+          (p) => tool.name === "Git" || p.technologies.includes(tool.name),
+        )
+        .map((p) => ({ slug: p.slug, title: p.title, src: p.images[0]?.src })),
+    })),
+  }));
+}
+
+/** Only the mark of the tool: its name is the same in both languages. */
+export function findTool(
+  name: string,
+): Pick<Tool, "logo" | "monogram"> | undefined {
+  return source.flatMap((g) => g.tools).find((t) => t.name === name);
+}

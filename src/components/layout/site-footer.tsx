@@ -1,36 +1,30 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { site, siteText } from "@/data/site";
 import { socials } from "@/data/socials";
+import { localePath, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 
-export function SiteFooter() {
-  const year = new Date().getFullYear();
-
+export function SiteFooter({ lang }: { lang: Lang }) {
   return (
-    <footer className="mt-32 border-t border-rule">
-      <div className="mx-auto max-w-[70rem] px-6 md:px-12 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-6">
-        <p className="font-mono text-meta text-ink-muted">
-          <span className="tabular">{year}</span> {site.name}. {site.location}.
+    <footer className="site-footer">
+      <div className="wrap">
+        <p>
+          {site.name}, {siteText[lang].location}, {new Date().getFullYear()}
         </p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <ul>
           <li>
-            <Link
-              href="/#contact"
-              className="font-body text-small text-ink-muted hover:text-ink transition-colors duration-150"
-            >
-              Contact
-            </Link>
+            <Link href={localePath(lang, "/writing")}>{ui[lang].writing}</Link>
           </li>
           {socials.map((s) => (
             <li key={s.label}>
               <a
                 href={s.href}
-                className="font-body text-small text-ink-muted hover:text-ink transition-colors duration-150"
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  s.href.startsWith("http") ? "noopener noreferrer" : undefined
-                }
+                {...(s.href.startsWith("http") && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
               >
-                {s.label}
+                {s.href.startsWith("mailto:") ? ui[lang].email : s.label}
               </a>
             </li>
           ))}

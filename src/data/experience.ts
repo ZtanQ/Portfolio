@@ -1,43 +1,143 @@
-export type Experience = {
-  organization: string;
-  role: string;
-  /** Display period, e.g. "2025 · 3 months". Keep it short. */
-  period: string;
-  location?: string;
-  /** Two or three lines maximum. No filler verbs. */
-  points: readonly string[];
-  stack?: readonly string[];
-  href?: string;
-};
+import type { Lang } from "@/i18n/lang";
+import { pagesEs } from "./experience.es";
 
 /**
- * Ordered by relevance to the roles I'm targeting, not strictly by date.
- * Cirion goes first: it's the professional data work.
+ * Pages of the tablet, each one from the oldest entry to the newest.
+ *
+ * The two game studios are mentions only: role, studio and dates. That work
+ * has its own portfolio and is not described here.
+ *
+ * Certificates live in public/certificates as images. Only documents without
+ * an ID number or grades go there.
  */
-export const experience: readonly Experience[] = [
+export type Entry = {
+  period: string;
+  title: string;
+  detail: string;
+  link?: { label: string; href: string };
+};
+
+export type Page = { label: string; entries: readonly Entry[] };
+
+const certificate = (file: string) => ({
+  label: "View certificate",
+  href: `/certificates/${file}.webp`,
+});
+
+const pagesEn: readonly Page[] = [
   {
-    organization: "Cirion Technologies",
-    role: "Data Analytics Intern",
-    period: "Jan — Mar 2024",
-    location: "Lima, Peru",
-    points: [
-      "Part of Cirion Next Generations, a program that brings early-career people into the technology and telecommunications sector.",
-      "Built and maintained recurring reports and dashboards for internal stakeholders.",
-      "Cleaned and consolidated data from separate sources into the formats reporting depended on.",
-      "Ran ad-hoc analyses on request, translating open-ended questions into answerable ones.",
+    label: "Education",
+    entries: [
+      {
+        period: "Final terms",
+        title: "BSc in Computer Science",
+        detail:
+          "Universidad Peruana de Ciencias Aplicadas (UPC), Lima. Preparing my thesis.",
+      },
+      {
+        period: "English",
+        title: "B2 level",
+        detail:
+          "Full program at Británico and the Cambridge First (FCE) exam, 2025.",
+      },
+      {
+        period: "French",
+        title: "B1 level",
+        detail: "CAF and DELF exams taken.",
+      },
     ],
-    stack: ["Excel", "Power BI", "Tableau"],
   },
   {
-    organization: "Camote Studio",
-    role: "Founder",
-    period: "2025 — present",
-    location: "Lima, Peru",
-    points: [
-      "Co-founded an independent game studio and shipped Space Drunks, a cartoon-styled beat 'em up.",
-      "Work across development, production, and team coordination rather than a single fixed role.",
-      "Presented the studio's work at local events.",
+    label: "Professional Experience",
+    entries: [
+      {
+        period: "Jan to Mar 2024",
+        title: "Data Analytics Intern",
+        detail:
+          "Cirion Technologies, Next Generation program. I reviewed and cleaned data, updated documentation and presented the results in Power BI.",
+        link: certificate("cirion-next-generation"),
+      },
+      {
+        period: "Since Sep 2025",
+        title: "Co-founder and project supervisor",
+        detail: "Camote Studio",
+      },
+      {
+        period: "Sep to Dec 2026",
+        title: "Unity Developer Lead",
+        detail: "Rural Games Studio",
+      },
     ],
-    href: "https://www.camotestudio.com/",
   },
-] as const;
+  {
+    label: "Certifications",
+    entries: [
+      {
+        period: "Sep 2023",
+        title: "Scrum Fundamentals Certified",
+        detail: "SCRUMstudy",
+        link: certificate("scrum-fundamentals"),
+      },
+      {
+        period: "Nov 2023",
+        title: "Introduction to MongoDB",
+        detail: "MongoDB",
+        link: certificate("introduction-to-mongodb"),
+      },
+    ],
+  },
+  {
+    label: "Courses",
+    entries: [
+      {
+        period: "Jul 2025",
+        title: "Computer Vision, Artificial Intelligence",
+        detail:
+          "UPC Winter School. Five days with Nils Murrugarra-Llerena, from the University of Pittsburgh.",
+        link: certificate("computer-vision-winter-school"),
+      },
+      {
+        period: "Nov 2025",
+        title: "Excel Skills for Business: Intermediate II",
+        detail: "Macquarie University, on Coursera",
+        link: certificate("excel-intermediate-ii"),
+      },
+    ],
+  },
+  {
+    label: "Achievements",
+    entries: [
+      {
+        period: "2026",
+        title: "PMI LATAM hackathon",
+        detail:
+          "URBIX, an app for Lima’s traffic built on data that already exists. I proposed the app flow and defended the idea before the jury.",
+        link: certificate("pmi-latam-hackathon"),
+      },
+      {
+        period: "2026",
+        title: "Stellar Odyssey hackathon",
+        detail:
+          "MergePay. I connected the AI service that suggests ideas when a user adds a placeholder.",
+        link: {
+          label: "View repository",
+          href: "https://github.com/CodyLionVivo/mergepay",
+        },
+      },
+      {
+        period: "Published note",
+        title: "When a perfect score is bad news",
+        detail: "What an F1 of exactly 1.0 told me about my own data.",
+        link: {
+          label: "Read the note",
+          href: "/writing/when-a-perfect-score-is-bad-news",
+        },
+      },
+    ],
+  },
+];
+
+export const pages: Record<Lang, readonly Page[]> = {
+  en: pagesEn,
+  es: pagesEs,
+};

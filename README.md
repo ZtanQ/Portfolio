@@ -3,8 +3,8 @@
 [![CI](https://github.com/ZtanQ/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ZtanQ/Portfolio/actions/workflows/ci.yml)
 
 Sitio personal con foco en proyectos de Data y Machine Learning. Next.js 16 +
-Tailwind v4, sin backend ni base de datos. El contenido del sitio está en
-inglés; la documentación y los commits, en español.
+Tailwind v4, sin backend ni base de datos. El sitio está en
+inglés y en español (`/es`); la documentación y los commits, en español.
 
 - **Producción**: <https://portfolio-ztanq.vercel.app>
 - **Contrato del proyecto**: `instrucciones.md` — sistema de diseño y reglas de
@@ -40,46 +40,24 @@ de `next dev` en `.next/dev/types/`. Borrar `.next` y reconstruir.
 ```
 src/
   app/                    # Rutas (App Router)
-    layout.tsx            # Shell global, fuentes, provider de tema
-    page.tsx              # Home: hero, experiencia, proyectos, writing, contacto
-    globals.css           # Tailwind v4 + tokens de tema
-    about/page.tsx
-    projects/
-      page.tsx            # Lista con filtro por tag, estado en la URL
-      [slug]/page.tsx     # Detalle de proyecto
-    writing/
-      page.tsx            # Lista de notas
-      [slug]/page.tsx     # Nota individual (renderiza MDX)
-    robots.ts             # robots.txt generado
-    sitemap.ts            # sitemap.xml generado
-    not-found.tsx
+    layout.tsx            # Estructura global y fuentes
+    page.tsx              # Home: about, projects, stack, experience, contact
+    globals.css           # Tailwind v4 + tokens
+    sections.css          # Pantallas, teléfono, tablet y página de proyecto
+    projects/[slug]/      # Página de proyecto
+    writing/              # Lista de notas y nota individual (MDX)
   components/
-    layout/               # Header, footer, hero, contacto, experiencia,
-                          # theme provider/toggle, JSON-LD de Person
-    project/              # Card y filtro de proyectos
+    layout/               # Header, footer y secciones del home
+    project/              # Galería, filtro, gráficos, visor y diagramas
     blog/                 # Card de nota
-  data/                   # Todo el contenido, tipado
-    site.ts               # Nombre, rol, tagline, URL, bandera y ruta del CV
-    about.ts              # Bio, foto, áreas de trabajo, idiomas
-    projects.ts           # Los cinco proyectos
-    experience.ts         # Cirion, Camote Studio
-    education.ts          # UPC, Pittsburgh, GameLab, certificados
-    stack.ts              # Stack del hero, cada ítem con su evidencia
-    games.ts              # Juegos publicados en itch.io
-    socials.ts            # Email, LinkedIn, GitHub, itch.io
-  lib/
-    blog.ts               # Lectura de MDX desde filesystem
-    utils.ts              # formatDate, cn
-content/
-  blog/                   # Notas .mdx (la carpeta se llama blog; la ruta
-                          # pública es /writing)
-cv/
-  gabriel-reyna-cv.tex    # Fuente LaTeX del CV — ver cv/README.md
+  data/                   # Todo el contenido: projects, stack, experience, site
+  lib/                    # Lectura de notas
+content/blog/             # Notas en MDX
 public/
-  cv/                     # gabriel-reyna-cv.pdf (solo el PDF, no la fuente)
-  img/                    # Foto de About
-  projects/               # Imágenes de proyecto — ver public/projects/README.md
-  og.png                  # Imagen OG por defecto
+  projects/               # Capturas en WebP, 1600×1000
+  certificates/           # Certificados revisados antes de publicar
+  logos/                  # Logos de herramientas (simple-icons)
+  cv/                     # CV en PDF
 ```
 
 No hay ruta `/contacto`: el contacto es una sección del home más un enlace en el

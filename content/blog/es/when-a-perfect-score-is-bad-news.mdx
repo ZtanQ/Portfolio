@@ -1,0 +1,26 @@
+---
+title: "Cuando un puntaje perfecto es mala noticia"
+date: "2026-08-15"
+description: "Una nota sobre la fuga de datos que encontré en Smart Kitchen y por qué una métrica perfecta casi siempre es un error."
+tags: ["metodología", "post-mortem"]
+---
+
+La primera vez que corrí el modelo de clasificación de desperdicio de Smart Kitchen, dio un F1 de 1.0 en el conjunto de prueba. En lugar de celebrar, me detuve. Los clasificadores no logran puntajes perfectos en problemas reales. Cuando eso pasa, casi siempre están viendo algo que no deberían.
+
+## Qué estaba pasando
+
+La variable objetivo era si un movimiento de inventario terminaba en desperdicio. En algún punto del pipeline calculaba una variable derivada, los días entre la compra y el consumo o descarte, con la misma fecha de descarte que definía la etiqueta. El modelo no predecía el desperdicio. Leía la respuesta.
+
+## Cómo detectarlo
+
+Tres señales prácticas:
+
+1. La métrica es demasiado buena para el problema. En clasificación de desperdicio con clases desbalanceadas, un F1 macro por encima de 0.85 ya merece una segunda mirada.
+2. La importancia se concentra en una sola variable, y esa variable contiene la misma información que la etiqueta.
+3. El modelo se cae cuando quitas esa variable. Es la prueba más clara.
+
+## Qué hice
+
+Rehíce la separación temporal y reconstruí la variable solo con la información disponible al momento de la compra. El F1 macro real quedó cerca de 0.72, un número mucho más creíble y que puedo defender ante cualquiera que lea el informe con cuidado.
+
+La lección no es "no confíes en las métricas". Es que un modelo que se ve demasiado bien se explica más veces por una fuga en el pipeline que por una arquitectura brillante.

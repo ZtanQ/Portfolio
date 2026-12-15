@@ -1,8 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import type { Lang } from "@/i18n/lang";
 
-const BLOG_DIR = path.join(process.cwd(), "content", "blog");
+/**
+ * Inglés en content/blog y español en content/blog/es, con el mismo nombre de
+ * archivo: el cambio de idioma lleva de una versión a la otra.
+ */
+function blogDir(lang: Lang): string {
+  const dir = path.join(process.cwd(), "content", "blog");
+  return lang === "en" ? dir : path.join(dir, lang);
+}
 
 export type BlogPostMeta = {
   slug: string;
@@ -23,9 +31,9 @@ function readingMinutes(text: string): number {
   return Math.max(1, Math.round(words / 220));
 }
 
-function readPost(fileName: string): BlogPost {
+function readPost(dir: string, fileName: string): BlogPost {
   const slug = fileName.replace(/\.mdx?$/u, "");
-  const raw = fs.readFileSync(path.join(BLOG_DIR, fileName), "utf8");
+  const raw = fs.readFileSync(path.join(dir, fileName), "utf8");
   const { data, content } = matter(raw);
 
   return {
@@ -39,19 +47,20 @@ function readPost(fileName: string): BlogPost {
   };
 }
 
-export function getAllPosts(): readonly BlogPost[] {
-  if (!fs.existsSync(BLOG_DIR)) return [];
+export function getAllPosts(lang: Lang): readonly BlogPost[] {
+  const dir = blogDir(lang);
+  if (!fs.existsSync(dir)) return [];
   return fs
-    .readdirSync(BLOG_DIR)
+    .readdirSync(dir)
     .filter((f) => /\.mdx?$/u.test(f))
-    .map(readPost)
+    .map((f) => readPost(dir, f))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
-export function getPostMetas(): readonly BlogPostMeta[] {
-  return getAllPosts().map(({ content: _content, ...meta }) => meta);
+export function getPostMetas(lang: Lang): readonly BlogPostMeta[] {
+  return getAllPosts(lang).map(({ content: _content, ...meta }) => meta);
 }
 
-export function getPost(slug: string): BlogPost | undefined {
-  return getAllPosts().find((p) => p.slug === slug);
+export function getPost(lang: Lang, slug: string): BlogPost | undefined {
+  return getAllPosts(lang).find((p) => p.slug === slug);
 }

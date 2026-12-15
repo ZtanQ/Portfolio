@@ -1,3 +1,46 @@
+import type { Lang } from "@/i18n/lang";
+
+const en = {
+  title: "Container diagram of ALDIMI Predict",
+  description:
+    "Notebooks train the models offline and write them to disk as four serialized estimators. The Streamlit dashboard loads those estimators at start-up and reads and writes a single SQLite database.",
+  training:
+    "Exploration, model selection and evaluation. Run once, by hand.",
+  writes: "writes, offline",
+  estimators: "Serialized estimators",
+  four: "Four of them: inventory, patient risk, product cost, quantity.",
+  loaded: "loaded at start-up",
+  dashboard: "Dashboard",
+  serving:
+    "Serves predictions and the SHAP explanation. It does no training.",
+  readsWrites: "reads and writes",
+  database: "one unified database",
+  tables: "Inventory, patients and products, behind a small access module.",
+  note:
+    "The estimators are committed to the repository, which is why the dashboard starts without a training step. It also means retraining is a manual act rather than a pipeline — fine for a delivered prototype, and the first thing I would change if it had to stay in use.",
+};
+
+const es: typeof en = {
+  title: "Diagrama de contenedores de ALDIMI Predict",
+  description:
+    "Los notebooks entrenan los modelos por separado y los guardan en disco como cuatro estimadores serializados. El panel de Streamlit los carga al iniciar y lee y escribe en una sola base de datos SQLite.",
+  training:
+    "Exploración, selección de modelo y evaluación. Se corren una vez, a mano.",
+  writes: "escribe, fuera de línea",
+  estimators: "Estimadores serializados",
+  four: "Son cuatro: inventario, riesgo del paciente, costo y cantidad.",
+  loaded: "se cargan al iniciar",
+  dashboard: "Panel",
+  serving:
+    "Muestra las predicciones y la explicación SHAP. No entrena nada.",
+  readsWrites: "lee y escribe",
+  database: "una sola base de datos",
+  tables:
+    "Inventario, pacientes y productos, detrás de un módulo de acceso.",
+  note:
+    "Los estimadores están guardados en el repositorio, por eso el panel inicia sin entrenar nada. También significa que reentrenar es una tarea manual y no un pipeline. Está bien para un prototipo entregado, y es lo primero que cambiaría si tuviera que seguir en uso.",
+};
+
 /**
  * ALDIMI Predict — container view (C4 level 2).
  *
@@ -17,7 +60,8 @@
  * Same drawing rules as the other diagram: hairlines, `currentColor`, and no
  * color-coding, so it reads as part of the page in either theme.
  */
-export function AldimiArchitecture() {
+export function AldimiArchitecture({ lang }: { lang: Lang }) {
+  const t = lang === "es" ? es : en;
   return (
     <>
       <svg
@@ -27,12 +71,10 @@ export function AldimiArchitecture() {
         aria-labelledby="aldimi-arch-title aldimi-arch-desc"
       >
         <title id="aldimi-arch-title">
-          Container diagram of ALDIMI Predict
+          {t.title}
         </title>
         <desc id="aldimi-arch-desc">
-          Notebooks train the models offline and write them to disk as four
-          serialized estimators. The Streamlit dashboard loads those estimators
-          at start-up and reads and writes a single SQLite database.
+          {t.description}
         </desc>
 
         <defs>
@@ -115,7 +157,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Exploration, model selection and evaluation. Run once, by hand.
+          {t.training}
         </text>
 
         <text
@@ -125,7 +167,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          writes, offline
+          {t.writes}
         </text>
 
         {/* Artifacts */}
@@ -136,7 +178,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="16"
         >
-          Serialized estimators
+          {t.estimators}
         </text>
         <text
           x="40"
@@ -145,7 +187,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Four of them: inventory, patient risk, product cost, quantity.
+          {t.four}
         </text>
 
         <text
@@ -155,7 +197,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          loaded at start-up
+          {t.loaded}
         </text>
 
         {/* Serving */}
@@ -166,7 +208,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="16"
         >
-          Dashboard
+          {t.dashboard}
         </text>
         <text
           x="40"
@@ -184,7 +226,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Serves predictions and the SHAP explanation. It does no training.
+          {t.serving}
         </text>
 
         <text
@@ -194,7 +236,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          reads and writes
+          {t.readsWrites}
         </text>
 
         {/* Storage */}
@@ -214,7 +256,7 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="12"
         >
-          one unified database
+          {t.database}
         </text>
         <text
           x="40"
@@ -223,14 +265,11 @@ export function AldimiArchitecture() {
           fill="currentColor"
           fontSize="13"
         >
-          Inventory, patients and products, behind a small access module.
+          {t.tables}
         </text>
       </svg>
       <p className="mt-4 text-small text-ink-muted">
-        The estimators are committed to the repository, which is why the
-        dashboard starts without a training step. It also means retraining is a
-        manual act rather than a pipeline — fine for a delivered prototype, and
-        the first thing I would change if it had to stay in use.
+        {t.note}
       </p>
     </>
   );

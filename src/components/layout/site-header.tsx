@@ -2,67 +2,87 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+import { localePath, routeOf, type Lang } from "@/i18n/lang";
+import { ui } from "@/i18n/ui";
 import { ThemeToggle } from "./theme-toggle";
 
-const nav = [
-  { href: "/projects", label: "Projects" },
-  { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
-];
+/**
+ * The five home sections are the navigation, from any page. On the home page
+ * the link of the section in view is marked; the progress bar is CSS only.
+ */
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const t = ui[lang].header;
+  const route = routeOf(usePathname());
+  const isHome = route === "/";
+  const [inView, setInView] = useState("about");
 
-export function SiteHeader() {
-  const pathname = usePathname();
+  useEffect(() => {
+    if (!isHome) return;
+    // A thin band a third of the way down: only one section crosses it.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setInView(entry.target.id);
+        }
+      },
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    for (const id of Object.keys(ui.en.header.sections)) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  const current = isHome
+    ? inView
+    : route.startsWith("/projects/")
+      ? "projects"
+      : null;
+  const other: Lang = lang === "en" ? "es" : "en";
+  // Same page in the other language and, on the home page, same section.
+  const otherHref =
+    localePath(other, route) +
+    (isHome && inView !== "about" ? `#${inView}` : "");
 
   return (
-    <header className="border-b border-rule">
-      <div className="mx-auto max-w-[70rem] px-6 md:px-12 py-5 flex items-baseline justify-between gap-4">
-        <Link
-          href="/"
-          className="font-display text-body sm:text-card tracking-tight hover:text-accent transition-colors duration-150 shrink-0"
-        >
+    <header className="site-header">
+      <div className="wrap">
+        <Link href={localePath(lang, "/")} className="site-name">
           {site.name}
         </Link>
-
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap justify-end items-baseline gap-x-4 gap-y-2 sm:gap-x-7">
-            {nav.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={
-                      active
-                        ? "font-body text-small text-ink border-b border-accent pb-[3px]"
-                        : "font-body text-small text-ink-muted hover:text-ink border-b border-transparent pb-[3px] transition-colors duration-150"
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-            {/* The CV is what a recruiter came for. It stays one click away
-                from every page, not only from the hero. */}
-            {site.cvAvailable && (
-              <li>
-                <a
-                  href={site.cvPath}
-                  className="font-body text-small text-accent border-b border-accent pb-[3px] hover:opacity-75 transition-opacity duration-150"
-                >
-                  CV
-                </a>
-              </li>
-            )}
-            <li className="flex items-baseline">
-              <ThemeToggle />
-            </li>
-          </ul>
+        <nav aria-label={t.label} className="site-nav">
+          {Object.entries(t.sections).map(([id, label]) => (
+            <Link
+              key={id}
+              href={localePath(lang, `/#${id}`)}
+              aria-current={id === current ? "true" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
+        <div className="site-tools">
+          {site.cvAvailable && (
+            <a href={site.cvPath} className="site-cv">
+              CV
+            </a>
+          )}
+          {/* A full load, so nothing on the page stays in the old language. */}
+          <a
+            href={otherHref}
+            lang={other}
+            hrefLang={other}
+            className="site-lang"
+          >
+            {other === "es" ? "Español" : "English"}
+          </a>
+          <ThemeToggle toLight={t.toLight} toDark={t.toDark} />
+        </div>
       </div>
+      <div className="progress" aria-hidden="true" />
     </header>
   );
 }

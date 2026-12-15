@@ -6,7 +6,7 @@ Documento de traspaso. Léelo junto con `instrucciones.md`, que contiene el sist
 
 ## 0. Estado de verificación
 
-**Resuelto.** `npm run build` ya corre de principio a fin, en local y en Vercel. `next/font` descarga Fraunces, Newsreader y JetBrains Mono sin problema; la duda que había sobre el sandbox sin internet quedó descartada. `tsc --noEmit` y `eslint` pasan limpios y `npm audit` reporta 0 vulnerabilidades.
+`npm run lint`, `npm run type-check` y `npm run build` pasan en limpio en la rama `refactor/datos-2026-12-15`.
 
 Una trampa conocida: si borras rutas y el build falla con `TS2307` sobre módulos que ya no existen, es caché viejo de `next dev` en `.next/dev/types/`. Borra `.next` y reconstruye.
 
@@ -14,9 +14,9 @@ Una trampa conocida: si borras rutas y el build falla con `TS2307` sobre módulo
 
 ## 1. Qué es este proyecto
 
-Portafolio personal de Gabriel Reyna, estudiante de Ciencias de la Computación en UPC (noveno ciclo), Lima. Perfil orientado a Data y Machine Learning, con desarrollo de videojuegos como segunda línea.
+Portafolio de datos de Gabriel Reyna, estudiante de Ciencias de la Computación en UPC, Lima. Reúne Data Science y Data Analytics en un solo sitio. El portafolio de videojuegos es otro proyecto.
 
-Doble objetivo: prácticas o trainee en Perú, y roles Data/ML en el mercado internacional. Por eso el sitio está **íntegramente en inglés**.
+Doble objetivo: prácticas o trainee en Perú, y roles Data/ML en el mercado internacional. Por eso el sitio está **en inglés por defecto y en español en `/es`**.
 
 Stack: Next.js 16 (App Router), React 19, TypeScript strict, Tailwind v4. Sin base de datos, sin backend, sin librerías de componentes ni de animación. Los datos viven en `src/data/*.ts` y los posts en `content/blog/*.mdx`.
 
@@ -24,22 +24,28 @@ Stack: Next.js 16 (App Router), React 19, TypeScript strict, Tailwind v4. Sin ba
 
 ## 2. Estado actual
 
-Completo y funcionando:
+Rediseño de diciembre de 2026 (propuesta C del lienzo), en `refactor/datos-2026-12-15`:
 
-- **Home**: Hero comprimido (nombre, rol, cuatro tecnologías núcleo, CTA) → índice de secciones → Selected projects → Experience → Stack con evidencia → Writing → Contact
-- **`/projects`** con filtro por tag y estado en URL, y **`/projects/[slug]`** para cada uno
-- **`/writing`** y **`/writing/[slug]`** renderizando MDX
-- **`/about`** con foto, bio, áreas de trabajo, educación, idiomas y juegos publicados
-- Modo claro/oscuro, sitemap, robots, JSON-LD de Person, imagen OG, skip link
+- **Home** en cinco secciones: About, Featured projects, Tech stack, Experience and education, Contact
+- **`/projects/[slug]`** con las mismas ocho partes para los ocho proyectos
+- **`/writing`** y **`/writing/[slug]`** sin cambios de contenido
+- `/projects` y `/about` redirigen a su sección del home
 
-Cinco proyectos: ALDIMI Predict, Smart Kitchen Intelligence, el recomendador SKI, FruitGuard y Career Assessment Platform.
+Se agregaron LendingClub, Kakuro y precios en Lima. FruitGuard pasó de 97.4% a 89.7%: la cifra anterior contaba fotos repetidas entre entrenamiento y prueba, y la página lo explica.
 
-En línea:
+Salieron los juegos publicados, itch.io, el taller GameLab y el curso de pixel art.
 
-- Repositorio: `github.com/ZtanQ/Portfolio`, rama `main`
-- Desplegado en `https://portfolio-ztanq.vercel.app`, automático desde `main`
+Después se agregaron el **modo oscuro por defecto** (con botón para pasar a claro) y la **versión en español** en `/es`. Las reglas de ambos están en `instrucciones.md` §6 y §7.
 
-Las rutas en español que quedaron de la migración (`/proyectos`, `/blog`, `/contacto`) y el post duplicado en español fueron eliminadas. El sitio sirve solo la versión en inglés.
+`main` sigue desplegando solo en `https://portfolio-ztanq.vercel.app`. Nada de esto está en producción hasta que la rama se una.
+
+### Pendiente de este rediseño
+
+- **El CV publicado todavía dice 97.4%** en FruitGuard (`cv/gabriel-reyna-cv.tex` y su PDF). Contradice la página del proyecto.
+- **LendingClub y Kakuro** no muestran la parte de Gabriel: falta confirmarla. Se llena `myPart` en `projects.ts`.
+- **Los dos repositorios de Career Assessment Platform responden 404** a visitantes (`DecideClaro/Vocatio-backend` y `DecideClaro/frontend-Vocation`). Se quitaron los enlaces; si vuelven a ser públicos, se agregan en `repos`.
+- **El CV en PDF está solo en inglés**, también para quien entra en español.
+- El repositorio público de FruitGuard todavía tiene la versión anterior del modelo.
 
 ---
 
@@ -60,24 +66,9 @@ El campo `links.demo` ya existe en `projects.ts` y no lo usa ningún proyecto: u
 
 ### Baja — Certificados de francés
 
-Los exámenes CAF y DELF están rendidos, pero los certificados todavía no llegan. Hasta entonces `about.ts` declara solo "Intermediate", sin nombrar examen: afirmar una credencial que no se puede mostrar rompe la regla de evidencia.
+Los exámenes CAF y DELF están rendidos, pero los certificados todavía no llegan. Hasta entonces la tablet dice nivel B1 y que los exámenes están rendidos, sin resultado.
 
-Cuando lleguen, nombrar examen y resultado en `about.ts` junto al nivel, con el mismo formato que el inglés (`B2 — Cambridge First, 2025`), y reflejarlo en el CV.
-
-### Media — Imágenes de proyecto
-
-Ninguna todavía. Todas las tarjetas renderizan en modo tipográfico, con las métricas grandes en mono, que es un estado válido y deliberado.
-
-Existe material: capturas de dashboards de Tableau y Streamlit, gráficos SHAP y matriz de confusión. Para agregar una imagen basta rellenar el campo `image` de un proyecto:
-
-```ts
-image: {
-  src: "/projects/aldimi-dashboard.png",
-  alt: "ALDIMI Predict dashboard showing clinical risk distribution",
-},
-```
-
-La tarjeta cambia sola de modo. Ver `public/projects/README.md`. Criterio: no agregar una captura débil solo por llenar el hueco.
+Cuando lleguen, agregar el resultado en `src/data/experience.ts` y reflejarlo en el CV.
 
 ### Media — Repos fijados en GitHub
 
@@ -95,27 +86,24 @@ Fijar los buenos con *pinned repositories*: `Smart_Kitchen`, `Steam_recommendati
 
 Vienen de `instrucciones.md` y aplican a cualquier cambio:
 
-- **Regla de evidencia**: una tecnología solo entra en la lista de stack si enlaza a algo que la prueba. `src/data/stack.ts`. Las cuatro del hero salen del mismo archivo, marcadas con `core`: no hay forma de poner una arriba sin su evidencia.
-- **Dos colores, dos trabajos**: `--color-accent` (azul) solo para navegación y enlaces; `--color-signal` (ámbar) solo para dato. Nunca se cruzan.
-- **Contraste verificado**: el ámbar claro `#8A6410` da 4.97:1. El ámbar más claro `#B4841E` da 3.10:1 y **solo puede usarse en numerales de 24px o más** (`--color-signal-lg`). No usarlo para texto pequeño.
-- **Alternancia de densidad**: números y gráficos solo en las tarjetas de proyecto y en las páginas de proyecto. About, educación, experiencia y writing se quedan en registro editorial sin métricas.
-- **Tono**: sin emojis en secciones formales, sin "passionate about", sin superlativos vacíos, sin cierres tipo "Let's connect". Números concretos siempre que existan. Limitaciones declaradas sin excusarse.
-- **Accesibilidad**: en las tarjetas solo el título es enlace, y el área clickeable se extiende con `after:absolute after:inset-0`. No volver a envolver la tarjeta entera en un `<Link>`.
+- **Regla de evidencia**: una herramienta solo entra en `src/data/stack.ts` si un proyecto o un trabajo la prueba. Los proyectos relacionados salen de `technologies`, no se escriben a mano.
+- **Ninguna cifra sin fuente**: sale del informe, el notebook o el repositorio del proyecto.
+- **Contraste medido**: `--color-signal-lg` es solo para formas, nunca para texto.
+- **Tono**: sin emojis, sin "passionate about", sin superlativos vacíos. Límites declarados sin excusarse.
+- **Certificados**: en `public/certificates` solo van documentos sin número de identidad ni notas. Se revisan uno por uno antes de copiarlos.
 - **Sin dependencias nuevas** sin justificarlas antes.
 
 ---
 
 ## 5. Decisiones ya tomadas, no revisar sin motivo
 
-- **UPC GameLab** es un taller, no un proyecto. Vive en Educación y se cuenta como el origen del equipo de Camote Studio.
-- **Projects va antes que Experience** en el home. Esta decisión reemplaza a la anterior, que ponía Experience primero porque un reclutador valida experiencia. Sigue siendo cierto frente a Writing, pero no frente a los proyectos: la práctica en Cirion duró tres meses y los proyectos son el cuerpo de trabajo. El criterio que manda es el de `instrucciones.md` §1, interés antes que verificación. **Cirion antes que Camote** dentro de Experience no cambia: es por relevancia, no por fecha, y está documentado en `src/data/experience.ts`.
-- **El stack con evidencia cierra la página, no la abre.** Los catorce enlaces vivían en el hero y empujaban los CTA casi dos pantallas hacia abajo en móvil. La regla de evidencia no cambió; cambió su posición. En el hero quedan cuatro tecnologías, derivadas del mismo archivo con la marca `core` para que ninguna pueda aparecer arriba sin su prueba.
+- **Un solo sitio de datos** (diciembre de 2026). Reemplaza la idea de separar Data Science y Data Analytics.
+- **Siete proyectos con pantalla y uno en lista.** Reemplaza el máximo de cinco: la jerarquía la da el tamaño, no la cantidad.
+- **Videojuegos fuera**, salvo las dos menciones en experiencia.
+
 - **`Steam_recommendations-` y `PicaTeclas` se quedan fuera.** Son dos recomendadores de curso que conectan temáticamente con SKI, y entrarían como sexto y séptimo proyecto. La regla de profundidad sobre cantidad —tres a cinco, `instrucciones.md` §5— dice que diluyen. Efecto colateral asumido: **Go no aparece en ninguna parte del sitio** pese a existir código en ese lenguaje.
 - **Contacto no tiene página propia**: es sección del home más enlace en el footer.
-- **No hay sección de Skills**: la sección Stack con evidencia cumple esa función, y una lista donde cada ítem enlaza a su prueba es mejor que una grilla de logos o una barra de porcentaje.
-- **Space Drunks** se atribuye a Camote Studio; en itch está bajo la cuenta `Unlucky-Alpaca`.
 - **"LinkedIn Certifications" se queda en el CV.** Se señaló dos veces como línea que no nombra ninguna certificación concreta, y la decisión fue mantenerla: funciona como enlace a la lista completa, junto a los tres certificados con nombre. No volver a quitarla.
-- **Power BI se queda como está.** Aparece en el stack del hero (`stack.ts`) y en el de Cirion (`experience.ts`), pero no en el CV, cuya descripción de Cirion menciona Matplotlib y Seaborn. La discrepancia es conocida y se decidió no tocarla. No reabrir sin motivo nuevo.
 - **La fuente del CV es `cv/gabriel-reyna-cv.tex`.** Si se compila en Overleaf, hay que reemplazar el contenido del proyecto por ese archivo antes de compilar: una copia paralela en Overleaf ya derivó dos veces. Si el PDF y el `.tex` discrepan, el PDF está mal.
 
 ---

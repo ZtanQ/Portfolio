@@ -1,47 +1,76 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 
 /**
- * Icon stays the same size before and after mount, so there's no layout
- * shift. Before mount we render it inert rather than swapping a dash in.
+ * Dark unless the visitor chose light. The theme lives in an attribute of
+ * <html> and CSS shows the icon that applies, so there is no React state that
+ * could disagree with the page while it loads.
  */
-export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+export function ThemeToggle({
+  toLight,
+  toDark,
+}: {
+  toLight: string;
+  toDark: string;
+}) {
+  // The script in layout.tsx already did this on every normal load. Next.js
+  // builds the 404 page in the browser, where that script doesn't run.
+  useLayoutEffect(() => {
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Storage blocked: stays dark.
+    }
+  }, []);
 
-  useEffect(() => setMounted(true), []);
-
-  const isDark = mounted && resolvedTheme === "dark";
+  function toggle() {
+    const root = document.documentElement;
+    const light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light";
+    else delete root.dataset.theme;
+    try {
+      localStorage.setItem("theme", light ? "light" : "dark");
+    } catch {
+      // Storage blocked: the theme still changes, it just isn't remembered.
+    }
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="text-ink-muted hover:text-ink transition-colors duration-150 translate-y-[2px]"
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        aria-hidden="true"
-        style={{ opacity: mounted ? 1 : 0 }}
-      >
-        {isDark ? (
-          <>
-            <circle cx="12" cy="12" r="4.5" />
-            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-          </>
-        ) : (
-          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
-        )}
-      </svg>
+    <button type="button" onClick={toggle} className="theme-toggle">
+      <span className="to-light">
+        <span className="sr-only">{toLight}</span>
+        <Icon>
+          <circle cx="10" cy="10" r="3.5" />
+          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" />
+        </Icon>
+      </span>
+      <span className="to-dark">
+        <span className="sr-only">{toDark}</span>
+        <Icon>
+          <path d="M17 11.8A7.2 7.2 0 0 1 8.2 3a7.2 7.2 0 1 0 8.8 8.8Z" />
+        </Icon>
+      </span>
     </button>
+  );
+}
+
+function Icon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
   );
 }
