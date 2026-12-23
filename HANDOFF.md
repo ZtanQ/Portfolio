@@ -41,7 +41,6 @@ Después se agregaron el **modo oscuro por defecto** (con botón para pasar a cl
 
 ### Pendiente de este rediseño
 
-- **El CV publicado todavía dice 97.4%** en FruitGuard (`cv/gabriel-reyna-cv.tex` y su PDF). Contradice la página del proyecto.
 - **LendingClub y Kakuro** no muestran la parte de Gabriel: falta confirmarla. Se llena `myPart` en `projects.ts`.
 - **Los dos repositorios de Career Assessment Platform responden 404** a visitantes (`DecideClaro/Vocatio-backend` y `DecideClaro/frontend-Vocation`). Se quitaron los enlaces; si vuelven a ser públicos, se agregan en `repos`.
 - **El CV en PDF está solo en inglés**, también para quien entra en español.
@@ -103,8 +102,8 @@ Vienen de `instrucciones.md` y aplican a cualquier cambio:
 
 - **`Steam_recommendations-` y `PicaTeclas` se quedan fuera.** Son dos recomendadores de curso que conectan temáticamente con SKI, y entrarían como sexto y séptimo proyecto. La regla de profundidad sobre cantidad —tres a cinco, `instrucciones.md` §5— dice que diluyen. Efecto colateral asumido: **Go no aparece en ninguna parte del sitio** pese a existir código en ese lenguaje.
 - **Contacto no tiene página propia**: es sección del home más enlace en el footer.
-- **"LinkedIn Certifications" se queda en el CV.** Se señaló dos veces como línea que no nombra ninguna certificación concreta, y la decisión fue mantenerla: funciona como enlace a la lista completa, junto a los tres certificados con nombre. No volver a quitarla.
-- **La fuente del CV es `cv/gabriel-reyna-cv.tex`.** Si se compila en Overleaf, hay que reemplazar el contenido del proyecto por ese archivo antes de compilar: una copia paralela en Overleaf ya derivó dos veces. Si el PDF y el `.tex` discrepan, el PDF está mal.
+- **"LinkedIn Certifications" ya no está en el CV.** Salió con la versión del 23 de diciembre de 2026, que nombra cada certificado; el enlace a LinkedIn sigue en la cabecera.
+- **La fuente del CV es `cv/gabriel-reyna-cv.tex`**, con el formato en `cv/estilo.tex`. Es el CV de Data Science en inglés y se compila con XeLaTeX. Si el PDF y el `.tex` discrepan, el PDF está mal.
 
 ---
 

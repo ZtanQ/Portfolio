@@ -1,0 +1,32 @@
+\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Carlito}[Ligatures=NoCommon]
+\usepackage{xcolor}
+\definecolor{tinta}{HTML}{1F2A3A}
+\definecolor{acento}{HTML}{2B5C8A}
+\definecolor{gris}{HTML}{5A6270}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\color{tinta}
+
+\titleformat{\section}{\large\bfseries\color{acento}}{}{0pt}{\MakeUppercase}[\vspace{-6pt}\textcolor{acento!40}{\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt,beginpenalty=10000,midpenalty=10000,label={\textcolor{acento}{\textbullet}}}
+
+% \entrada{Puesto}{Fechas}{Organización, lugar}
+\newcommand{\entrada}[3]{%
+  \textbf{#1}\hfill{\color{gris}#2}\par\nopagebreak
+  {\itshape #3}\par\nopagebreak\vspace{1pt}}
+% \proyecto{Nombre}{Contexto}{Año}{Stack}
+\newcommand{\proyecto}[4]{%
+  \textbf{#1} {\color{gris}· #2}\hfill{\color{gris}#3}\par\nopagebreak
+  {\small\leavevmode\color{gris}#4}\par\nopagebreak\vspace{1pt}}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\interlinepenalty=10000
+\raggedbottom
