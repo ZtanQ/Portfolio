@@ -6,17 +6,15 @@
 
 ## Compilar
 
-Sin instalar nada: subir el `.tex` a [Overleaf](https://overleaf.com), que ya
-trae todos los paquetes, y descargar el PDF.
-
-En local, con MiKTeX o TeX Live:
+Necesita XeLaTeX y la fuente Carlito. `estilo.tex` guarda el formato y tiene que
+estar en la misma carpeta.
 
 ```bash
-pdflatex gabriel-reyna-cv.tex
-pdflatex gabriel-reyna-cv.tex   # segunda pasada, por hyperref
+xelatex gabriel-reyna-cv.tex
 ```
 
-Dos pasadas porque `hyperref` necesita la primera para resolver referencias.
+En [Overleaf](https://overleaf.com): subir los dos archivos y elegir XeLaTeX como
+compilador.
 
 ## Publicar el resultado
 
@@ -31,9 +29,7 @@ bandera `cvAvailable` del mismo archivo controla si esos enlaces se renderizan.
 
 ## Paquetes
 
-Solo distribución base: `geometry`, `titlesec`, `enumitem`, `xcolor`,
-`hyperref`, `microtype`, `charter`. Nada que haya que instalar aparte, y nada
-que exija XeLaTeX o LuaLaTeX.
+`geometry`, `fontspec`, `xcolor`, `titlesec`, `enumitem` y `hyperref`.
 
 ## Una sola fuente
 
@@ -43,15 +39,9 @@ sirve por web: dejar la fuente ahí la publica en
 aparezcan dos copias divergentes del mismo documento. En `public/cv/` va solo
 el PDF.
 
-## Dos detalles tipográficos resueltos
+## Enlaces a la vista
 
-**Los enlaces de cabecera muestran el dominio.** Un CV se imprime; si la
-cabecera dice solo "Portfolio", en papel no lleva a ninguna parte. El comando
-`\urlref{url}{texto visible}` deja el dominio a la vista y clicable a la vez.
-
-**`C++` usa el comando `\cpp`.** Charter separa los dos signos y sale como
-"C+ +". El comando aplica kerning manual; si al compilar quedara demasiado
-apretado o suelto, se ajustan los dos valores de su definición.
+Un CV se imprime: cada enlace muestra su dominio, no solo "Portfolio".
 
 ## Al editarlo
 

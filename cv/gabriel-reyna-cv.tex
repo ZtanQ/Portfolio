@@ -1,416 +1,90 @@
-
-%==============================================================================
-% CV Gabriel Reyna Alvarado
-% ATS-friendly | Data Analyst / Machine Learning
-% Compile with: pdflatex
-%==============================================================================
-
-\documentclass[10pt,letterpaper]{article}
-
-%------------------------------------------------------------------------------
-% PACKAGES
-%------------------------------------------------------------------------------
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{charter}
-\usepackage[
-    top=0.55in,
-    bottom=0.55in,
-    left=0.68in,
-    right=0.68in
-]{geometry}
-
-\usepackage{titlesec}
-\usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{microtype}
-
-%------------------------------------------------------------------------------
-% COLOURS
-%------------------------------------------------------------------------------
-\definecolor{ink}{HTML}{1A1A1A}
-\definecolor{accent}{HTML}{14304A}
-\definecolor{hairline}{HTML}{C8C3B8}
-\definecolor{muted}{HTML}{555555}
-
-%------------------------------------------------------------------------------
-% PDF METADATA
-%------------------------------------------------------------------------------
-\hypersetup{
-    colorlinks=true,
-    urlcolor=accent,
-    linkcolor=accent,
-    pdftitle={Gabriel Reyna Alvarado - Curriculum Vitae},
-    pdfauthor={Gabriel Reyna Alvarado},
-    pdfsubject={Data Analyst / Machine Learning}
-}
-
-%------------------------------------------------------------------------------
-% GLOBAL SETTINGS
-%------------------------------------------------------------------------------
-\AtBeginDocument{\color{ink}}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-
-%------------------------------------------------------------------------------
-% SECTION HEADINGS
-%------------------------------------------------------------------------------
-\titleformat{\section}
-    {\normalfont\normalsize\bfseries\scshape}
-    {}{0pt}{}
-    [\vspace{-0.65ex}{\color{hairline}\titlerule[0.45pt]}]
-
-\titlespacing*{\section}
-    {0pt}{1.65ex plus .2ex}{0.8ex}
-
-%------------------------------------------------------------------------------
-% ENTRY
-%------------------------------------------------------------------------------
-\newcommand{\entry}[2]{%
-    \vspace{0.55ex}
-    \textbf{#1}\par
-    {\small\itshape\color{muted}#2}\par
-    \vspace{0.15ex}
-}
-
-%------------------------------------------------------------------------------
-% BULLETS
-%------------------------------------------------------------------------------
-\newenvironment{points}
-{
-    \begin{itemize}[
-        leftmargin=1.25em,
-        itemsep=0.18ex,
-        parsep=0pt,
-        topsep=0.25ex,
-        label=\textbullet
-    ]
-}
-{
-    \end{itemize}
-}
-
-%------------------------------------------------------------------------------
-% SKILL ROW
-%------------------------------------------------------------------------------
-\newcommand{\skillrow}[2]{%
-    \textbf{#1:} #2\par
-    \vspace{0.25ex}
-}
-
-%------------------------------------------------------------------------------
-% C++
-%------------------------------------------------------------------------------
-% Charter deja un hueco visible entre los dos signos y sale como "C+ +".
-% Kerning manual, sin paquetes extra. Si al compilar queda apretado o todavia
-% suelto, ajustar estos dos valores.
-\newcommand{\cpp}{C\kern-0.06em{+}\kern-0.10em{+}}
-
-%------------------------------------------------------------------------------
-% ENLACE CON DOMINIO VISIBLE
-%------------------------------------------------------------------------------
-% Un CV se imprime. Si la cabecera dice solo "Portfolio", en papel no lleva a
-% ninguna parte. Esto mantiene el dominio a la vista y clicable a la vez.
-% \urlref{https://ejemplo.com}{ejemplo.com}
-\newcommand{\urlref}[2]{\href{#1}{#2}}
-
-%------------------------------------------------------------------------------
-% SEPARADOR DE LISTA
-%------------------------------------------------------------------------------
-% Una barra suelta al inicio de una linea se lee como un error de copiado. El
-% ~ ata la barra a la palabra anterior, asi que el salto nunca cae antes de
-% ella; el espacio posterior si permite cortar. Usar en listas separadas por
-% barras que puedan ocupar mas de un renglon.
-\newcommand{\sep}{~\textbar\ }
-
-%==============================================================================
-% DOCUMENT
-%==============================================================================
+\documentclass[11pt]{article}
+\input{estilo}
 
 \begin{document}
 
-%------------------------------------------------------------------------------
-% HEADER
-%------------------------------------------------------------------------------
+{\LARGE\bfseries Gabriel Alonso Reyna Alvarado}\\[2pt]
+{\large\color{acento} Data Scientist \textbar{} Machine Learning}\\[3pt]
+{\small Lima, Peru \textbar{} \href{mailto:g.alonsoreyna@gmail.com}{g.alonsoreyna@gmail.com} \textbar{} \href{https://pe.linkedin.com/in/gabriel-reyna-alvarado}{linkedin.com/in/gabriel-reyna-alvarado}\\ \href{https://portfolio-ztanq.vercel.app}{portfolio-ztanq.vercel.app} \textbar{} \href{https://github.com/ZtanQ}{github.com/ZtanQ}}
 
-\begin{center}
+\section{Summary}
+Computer Science student at UPC (Lima), in the final terms of the degree and preparing my thesis. I work across the whole data project cycle: organizing data, training classification, regression and recommendation models, and presenting results in apps and dashboards. I care about honest metrics: I have found data leakage and duplicate photos in my own projects, and corrected the numbers. I also led the development of a video game, so I know how to assign tasks and review code.
 
-    {\fontsize{20}{22}\selectfont\bfseries GABRIEL REYNA ALVARADO}
+\section{Projects}
+\proyecto{ALDIMI Predict}{Machine Learning course, UPC}{2026}{Python, XGBoost, scikit-learn, SHAP, SQLite, Streamlit \textbar{} CRISP-DM + Scrum}
+\begin{itemize}
+  \item System for a shelter for children with cancer in Lima: it flags which supplies are about to run out and classifies each patient's risk (low, medium, high) so staff know who to check first.
+  \item The XGBoost risk classifier reaches a macro F1 of 0.75 and an AUC of 0.87. The baseline, a decision tree, gets a macro F1 of 0.61.
+  \item In a team of four, I organized the data, prepared the model and built the first version of the interface. We used 5,460 weekly inventory rows and synthetic patient records, simulated from real forms.
+\end{itemize}
 
-    \vspace{0.35ex}
+\proyecto{Anti-Waste Recommender}{Course project, UPC}{2026}{Python, scikit-learn, implicit (ALS), NetworkX, Streamlit \textbar{} \href{https://github.com/jose-melgar/Smart-Kitchen-Intelligence}{github.com/jose-melgar/Smart-Kitchen-Intelligence}}
+\begin{itemize}
+  \item Hybrid recommender that combines content similarity, collaborative filtering and expiry-date urgency. It covers 100\% of the catalog. I worked on modeling and deployment.
+  \item Consumption patterns are grouped with DBSCAN (Silhouette of 0.65, under 0.3\% noise). An ablation test showed that PageRank did not improve the recommender, so it was left out.
+\end{itemize}
 
-    {\large\color{accent}
-    Data Analyst \textbar{} Machine Learning
-    }
+\proyecto{FruitGuard}{Computer vision, UPC}{2025}{Python, OpenCV, scikit-image, scikit-learn, Gradio}
+\begin{itemize}
+  \item Identifies a fruit or vegetable in a photo and tells whether it is fresh or spoiled. Random Forest over HOG, GLCM and color features: 89.7\% accuracy across 18 classes and 94.2\% when deciding only fresh or spoiled.
+  \item I worked on modeling and evaluation. The first version scored 97.4\% because 4,040 test photos were copies of training ones; we removed them and measured again on 22,593 unique photos.
+\end{itemize}
 
-    \vspace{0.65ex}
+\proyecto{Kakuro from a Photo}{Topics in Computer Science course, UPC}{2026}{Python, OpenCV, Tesseract, OR-Tools (CP-SAT) \textbar{} \href{https://github.com/ZtanQ/cc58-tp1-kakuro-grupo3}{github.com/ZtanQ/cc58-tp1-kakuro-grupo3}}
+\begin{itemize}
+  \item Reads a photo of a Kakuro puzzle and solves it with constraint programming: 54 of 58 boards solved correctly end to end. I checked that the vision, solver and integration stages met the requirements, reviewed the dataset and tested the images.
+\end{itemize}
 
-    {\small
-    Lima, Peru
-    \textbar{}
-    +51 997 881 012
-    \textbar{}
-    \href{mailto:g.alonsoreyna@gmail.com}{g.alonsoreyna@gmail.com}
-    }
+\proyecto{Lima Apartment Prices}{Data Mining Tools course, UPC}{2026}{Python, scikit-learn, XGBoost, CatBoost, LightGBM, Optuna, SHAP \textbar{} \href{https://github.com/ZtanQ/precios-departamentos-lima}{github.com/ZtanQ/precios-departamentos-lima}}
+\begin{itemize}
+  \item Estimates apartment asking prices from Central Reserve Bank of Peru (BCRP) listings, using an ensemble of five models. Median error is 10.9\%, 4.4 points better than the market rule of thumb.
+  \item In a team of four, I grouped similar apartments with K-Means, compared tools, evaluated by submarket and documented the dataset.
+\end{itemize}
 
-    \vspace{0.3ex}
+\proyecto{Smart Kitchen Intelligence}{Data Visualization course, UPC}{2026}{Python, Polars, Pandas, scikit-learn (PCA), Tableau \textbar{} \href{https://github.com/ZtanQ/Smart_Kitchen}{github.com/ZtanQ/Smart\_Kitchen}}
+\begin{itemize}
+  \item Cleaned 25,819 simulated inventory movements with a six-rule data quality pipeline, added PCA to the analysis and built the Tableau dashboard: the refrigerator accounts for 97\% of the economic loss.
+  \item An early model scored an F1 of 1.0; we traced it to data leakage and left it out of the report.
+\end{itemize}
 
-    {\small
-    \urlref{https://portfolio-ztanq.vercel.app}{portfolio-ztanq.vercel.app}
-    \textbar{}
-    \urlref{https://linkedin.com/in/gabriel-reyna-alvarado}{linkedin.com/in/gabriel-reyna-alvarado}
-    \textbar{}
-    \urlref{https://github.com/ZtanQ}{github.com/ZtanQ}
-    }
+\section{Experience}
+\entrada{Unity Developer Lead}{Sep 2026 -- Dec 2026}{Rural Games Studio, remote}
+\begin{itemize}
+  \item Assigned tasks to the art, programming and music teams, tracked progress and proposed the schedule and backlog.
+  \item Programmed parts of the game in Unity (C\#), fixed bugs and supervised pull requests.
+\end{itemize}
 
-\end{center}
+\entrada{Co-founder and Project Supervisor}{Sep 2025 -- Present}{Camote Studio, independent game studio, Lima}
+\begin{itemize}
+  \item Review the systems of our games and organize art, music and sound tasks; I program when needed. Waka Wuk won Best Music Game at SANDA Game Jam 2026.
+\end{itemize}
 
-\vspace{0.35ex}
+\entrada{Data Analytics Intern}{Jan 2024 -- Mar 2024}{Cirion Technologies, Next Generations program, Lima}
+\begin{itemize}
+  \item Analyzed, validated and cleaned data in Excel, and kept documents up to date.
+  \item Presented the new approach in Power BI, with dashboards and recurring reports.
+\end{itemize}
 
-%------------------------------------------------------------------------------
-% PROFILE
-%------------------------------------------------------------------------------
-
-\section{Profile}
-
-Computer Science student with hands-on experience across the full data project
-lifecycle: dataset preparation and cleaning, training and evaluation of
-classification models, and deployment of results in dashboards for
-non-technical users (Tableau and Streamlit). I work with explicit
-methodological rigour --- data leakage detection, metric selection driven by
-the cost of each error type, and documented limitations --- on a Python,
-SQL and scikit-learn/XGBoost stack. Every project below links to its code and
-to a write-up of the decisions behind it.
-
-%------------------------------------------------------------------------------
-% PROJECTS
-%------------------------------------------------------------------------------
-
-\section{Data and Machine Learning Projects}
-
-\entry
-{\href{https://portfolio-ztanq.vercel.app/projects/aldimi-predict}
-{ALDIMI Predict --- Predictive System for a Paediatric Oncology Shelter}}
-{Python, XGBoost, Scikit-learn, SHAP, SQLite, Streamlit
-\textbar{} UPC, 2026
-\textbar{} Team of four: modelling and deployment}
-
-\begin{points}
-    \item Trained and evaluated classification models (XGBoost, Random Forest)
-    to anticipate 7- and 14-day stockouts in the inventory of a shelter for
-    paediatric oncology patients, tuning hyperparameters with RandomizedSearchCV
-    over 5-fold StratifiedKFold.
-
-    \item Built a multiclass clinical risk classifier over 34 nutritional,
-    socioeconomic and treatment-adherence variables, reaching a macro F1 of
-    0.75 and AUC of 0.87 on a synthetic dataset generated to protect the
-    confidentiality of real patients.
-
-    \item Chose macro F1 over accuracy because the risk classes are imbalanced
-    and a missed high-risk case costs far more than a false positive.
-
-    \item Interpreted predictions with SHAP values to surface the dominant risk
-    factors, enabling shelter staff to audit a model that informs care decisions.
-
-    \item Deployed the system as a Streamlit dashboard over a unified SQLite
-    database, delivered with a user manual and a data dictionary.
-\end{points}
-
-
-\entry
-{\href{https://portfolio-ztanq.vercel.app/projects/smart-kitchen-intelligence}
-{Smart Kitchen Intelligence --- Food Waste Analytics}}
-{Python, Polars, Pandas, Scikit-learn, Tableau
-\textbar{} UPC, 2026
-\textbar{} Team of three: data preparation, modelling and visualisation}
-
-\begin{points}
-    \item Implemented the cleaning pipeline over 25,819 inventory movements,
-    applying 6 verifiable quality rules (outliers, category harmonisation,
-    referential integrity, structural nulls, deduplication), with
-    cross-implementation in Polars and Pandas for independent validation.
-
-    \item Trained waste classification models (Random Forest against Logistic
-    Regression), detecting and removing a data leak that inflated metrics to
-    F1 = 1.0, and selected the final model on F1 and cross-validation stability
-    rather than accuracy, since a trivial classifier already reached 64.5\%.
-
-    \item Designed a 10-sheet Tableau dashboard with 4 KPIs, a global household
-    filter and a prescriptive panel, which identified that 97\% of the
-    economic loss concentrated in a single storage location, with a waste rate
-    9.1 times higher than the most efficient one.
-
-    \item Validated the representativeness of the simulated dataset against
-    the UNEP Food Waste Index Report 2024 benchmark, and documented the
-    structural redundancy between location and product category as a
-    methodological limitation.
-\end{points}
-
-
-\entry
-{\href{https://portfolio-ztanq.vercel.app/projects/ski-recommender}
-{Anti-Waste Recommendation Engine --- Hybrid Recommender}}
-{Python, Scikit-learn, ALS, NetworkX, Streamlit
-\textbar{} UPC, 2026
-\textbar{} Team of three: modelling and deployment}
-
-\begin{points}
-    \item Trained a three-signal hybrid recommender combining TF-IDF content
-    similarity, implicit ALS collaborative filtering, and expiry-proximity
-    urgency, evaluated under a blind masked-basket completion protocol and
-    achieving 100\% catalogue coverage against the popularity baseline.
-
-    \item Segmented consumption patterns with DBSCAN after benchmarking against
-    K-Means and GMM on the PCA-reduced space, reaching a Silhouette Score of
-    0.65 with under 0.3\% noise.
-
-    \item Empirically ruled out adding PageRank centrality to the ensemble
-    through an ablation over the weight grid (optimal weight of zero),
-    documented the negative result in the technical report, and deployed the
-    system as a Streamlit application.
-\end{points}
-
-
-\entry
-{\href{https://portfolio-ztanq.vercel.app/projects/fruitguard}
-{FruitGuard --- Produce Freshness Classification with Computer Vision}}
-{Python, OpenCV, Scikit-learn, Scikit-image, Gradio
-\textbar{} UPC Winter School, 2025
-\textbar{} Team of three: modelling and evaluation}
-
-\begin{points}
-    \item Built a freshness classifier for nine produce types over 30,357
-    images, combining HOG, GLCM and colour features with an OpenCV preprocessing
-    pipeline (normalisation and noise reduction), reaching 97.4\% test accuracy
-    across 14 evaluated classes.
-\end{points}
-
-%------------------------------------------------------------------------------
-% EXPERIENCE
-%------------------------------------------------------------------------------
-
-\section{Professional Experience}
-
-\entry
-{Data Analyst Intern --- Cirion Next Generation}
-{Lima, Peru \textbar{} January 2024 -- March 2024}
-
-\begin{points}
-    \item Processed and cleaned datasets of over 10,000 records using SQL and
-    Python (Pandas), implementing consistency checks that eliminated manual
-    rework in engineering reports.
-
-    \item Automated the generation of recurring visualisations with Matplotlib
-    and Seaborn, freeing roughly 20 hours of manual work per month for the team.
-
-    \item Refactored SQL queries alongside the data engineering team, reducing
-    execution times for business-critical reports.
-\end{points}
-
-
-\entry
-{Founder --- \href{https://www.camotestudio.com/}{Camote Studio}}
-{Lima, Peru \textbar{} 2025 -- Present}
-
-\begin{points}
-    \item Co-founded an independent game studio and shipped \emph{Space Drunks},
-    a cartoon-styled beat 'em up, working across development, production and
-    team coordination rather than a single fixed role.
-
-    \item Established the Git version control workflow for a repository of over
-    500 binary assets, eliminating integration conflicts during team work.
-\end{points}
-
-%------------------------------------------------------------------------------
-% TECHNICAL SKILLS
-%------------------------------------------------------------------------------
-
-\section{Technical Skills}
-
-\skillrow{Languages}
-{Python, SQL, Java, \cpp, R, JavaScript}
-
-\skillrow{Data and Machine Learning}
-{Pandas, Polars, NumPy, Scikit-learn, XGBoost, SHAP, OpenCV}
-
-\skillrow{Techniques}
-{Supervised classification, clustering (DBSCAN, K-Means, GMM), PCA, t-SNE,
-collaborative filtering (ALS), TF-IDF, cross-validation}
-
-\skillrow{Visualisation}
-{Tableau, Streamlit, Matplotlib, Seaborn, Plotly}
-
-\skillrow{Databases}
-{SQL Server, MySQL, SQLite, MongoDB, relational modelling}
-
-\skillrow{Tools}
-{Git, GitHub, Docker, pytest, Excel}
-
-\skillrow{Methodologies}
-{CRISP-DM, Scrum}
-
-%------------------------------------------------------------------------------
-% EDUCATION
-%------------------------------------------------------------------------------
+\section{Hackathons}
+\begin{itemize}
+  \item \textbf{PMI LATAM Hackathon 2026} (PMI Lima, SDG 11). URBIX: an app for Lima traffic that uses existing data to suggest when to leave and which alternative works best. I proposed the app flow and defended the idea before the jury.
+  \item \textbf{Stellar Odyssey Peru 2026}. MergePay: paid software tasks where the reward is held in escrow on Stellar (testnet) and released when the GitHub checks pass. I integrated AI through an API to suggest ideas to the user.
+\end{itemize}
 
 \section{Education}
+\entrada{B.Sc. in Computer Science}{2022 -- 2027 (expected)}{Universidad Peruana de Ciencias Aplicadas (UPC), Lima}
+Thesis in 2027. Key courses: Machine Learning, Data Mining Tools, Data Management, Data Visualization, Topics in Computer Science. Started the degree at UTEC (2020 -- 2021).
 
-\entry
-{BSc in Computer Science --- Universidad Peruana de Ciencias Aplicadas (UPC)}
-{Lima, Peru \textbar{} Expected graduation: 2026}
+\section{Skills}
+\textbf{Languages:} Python, SQL\\
+\textbf{Machine learning:} scikit-learn, XGBoost, LightGBM, CatBoost, Optuna, SHAP\\
+\textbf{Recommenders and graphs:} implicit (ALS), NetworkX\\
+\textbf{Vision and optimization:} OpenCV, scikit-image, Tesseract, OR-Tools\\
+\textbf{Data and visualization:} Pandas, Polars, Tableau, Power BI\\
+\textbf{Demos and tools:} Streamlit, Gradio, Git
 
-Relevant coursework: Machine Learning, Data Visualisation, Database Management,
-Statistical Analysis.
-
-
-% Decia "University of Pittsburgh | Remote | 2022 -- 2025". El certificado dice
-% otra cosa: curso "Computer Vision - Artificial Intelligence" del Winter School
-% 2025 de la Escuela de Ingenieria de Software y Ciencias de la Computacion de
-% la UPC, dictado por un profesor de Pittsburgh, del 21 al 25 de julio de 2025.
-% Cinco dias, no tres anhos, y organizado por la UPC, no por Pittsburgh.
-\entry
-{Computer Vision --- Artificial Intelligence}
-{UPC Winter School, with the University of Pittsburgh \textbar{} July 2025}
-
-Five-day intensive taught by Nils Murrugarra-Llerena, of Pittsburgh's School of
-Computing and Information. Where the FruitGuard classifier was built.
-
-
-\entry
-{Game Development Workshop --- UPC GameLab}
-{Lima, Peru \textbar{} 2024 -- 2025}
-
-Term-long workshop where teams form and ship a game; the team behind Camote
-Studio came out of it. Modelled real-time simulation systems with
-object-oriented programming and optimised data structures, reducing processing
-overhead by 15\% against the baseline implementation.
-
-%------------------------------------------------------------------------------
-% LANGUAGES, CERTIFICATIONS AND ACTIVITIES
-%------------------------------------------------------------------------------
-
-\section{Languages, Certifications and Activities}
-
-\skillrow{Languages}
-{Spanish (native), English (B2 --- Cambridge First, 2025), French (intermediate)}
-
-% Tres certificados con nombre, los mismos que src/data/education.ts, mas el
-% enlace a la lista completa en LinkedIn. Se usa \sep y no \textbar{}: con
-% cuatro items la linea ocupa mas de un renglon, y sin el ~ la barra quedaba
-% huerfana al inicio de la ultima linea.
-\skillrow{Certifications}
-{Scrum Fundamentals Certified (SFC), SCRUMstudy, 2023%
-\sep Introduction to MongoDB, 2023%
-\sep Pixel Art for Video Games, Michigan State University via Coursera, 2024%
-\sep \urlref{https://www.linkedin.com/in/gabriel-reyna-alvarado/details/certifications/}{LinkedIn Certifications}}
-
-\skillrow{Activities}
-{PMI Lima Peru Chapter; PMI LATAM Conference 2026.
-Inter-university innovation competition on SDG 11 (Sustainable Cities and
-Communities): member of a team of 6 that developed and defended a proposal
-before an industry jury.}
+\section{Certifications and Languages}
+\textbf{Certifications:} Excel Skills for Business: Intermediate II (Coursera, 2025); Computer Vision -- Artificial Intelligence (UPC Winter School, taught by a University of Pittsburgh professor, 2025); Introduction to MongoDB (2023); Scrum Fundamentals Certified (SCRUMstudy, 2023)\\
+\textbf{Languages:} Spanish (native), English (B2, Cambridge First), French (B1, CAF and DELF exams)
 
 \end{document}
-```
