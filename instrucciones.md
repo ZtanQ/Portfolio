@@ -243,7 +243,7 @@ documentos/       # investigación de referencia, no se publica
 - En la galería cada pantalla es un solo enlace, con el título como nombre accesible (`aria-labelledby`) y la línea como descripción
 - **Sin dependencias nuevas** sin justificarlas antes
 - **No hay formateador configurado, y es a propósito.** El código ya sigue el estilo por defecto de Prettier —dos espacios, comillas dobles, punto y coma—, pero Prettier no está instalado ni hay `.prettierrc`. Si corres `npx prettier --check src`, marcará archivos: son saltos de línea CRLF, que `core.autocrlf=true` normaliza a LF al commitear, y un párrafo partido a mano. Nada de eso llega al repositorio. **No hacer un pase de formato sobre el árbol completo**: genera ruido en archivos que nadie tocó y no arregla nada
-- **`CLAUDE.md` y `AGENTS.md` los escribe `next dev`**, no una persona. Reaparecen solos cada vez que arranca el servidor de desarrollo, así que se commitean junto al trabajo en lugar de borrarlos una y otra vez. `CLAUDE.md` es una línea que incluye a `AGENTS.md`; el contenido real es el bloque `nextjs-agent-rules`, que apunta a la documentación de la versión de Next instalada en `node_modules`
+- **Los archivos locales que genera `next dev` no se versionan.** Se ignoran en `.git/info/exclude` de cada copia
 
 ## 12. Qué NO hacer
 
