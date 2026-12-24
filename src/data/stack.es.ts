@@ -44,7 +44,7 @@ export const toolsEs: Record<
   },
   Streamlit: {
     what: "Una forma de convertir código de Python en una app web.",
-    how: "En las apps de ALDIMI, el recomendador y los precios de Lima, para usar los modelos sin escribir código.",
+    how: "En las apps de ALDIMI y los precios de Lima, para usar los modelos sin escribir código.",
   },
   Gradio: {
     what: "Una forma rápida de darle a un modelo una pantalla para probarlo.",
@@ -60,7 +60,7 @@ export const toolsEs: Record<
   },
   "scikit-learn": {
     what: "Una librería de Python con los métodos más conocidos de machine learning.",
-    how: "Para agrupar patrones de consumo en el recomendador y entrenar modelos en el proyecto de precios de Lima.",
+    how: "Para entrenar modelos en el proyecto de precios de Lima.",
   },
   XGBoost: {
     what: "Un modelo que combina muchos árboles de decisión pequeños.",

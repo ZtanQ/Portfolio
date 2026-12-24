@@ -87,7 +87,7 @@ const source: readonly { label: string; tools: readonly ToolSource[] }[] = [
         name: "Streamlit",
         logo: "streamlit",
         what: "A way to turn Python code into a web app.",
-        how: "For the ALDIMI, recommender and Lima prices apps, so people can use the models without writing code.",
+        how: "For the ALDIMI and Lima prices apps, so people can use the models without writing code.",
       },
       {
         name: "Gradio",
@@ -121,7 +121,7 @@ const source: readonly { label: string; tools: readonly ToolSource[] }[] = [
         name: "scikit-learn",
         logo: "scikitlearn",
         what: "A Python library with the standard machine learning methods.",
-        how: "To group consumption patterns in the recommender and to train models in the Lima prices project.",
+        how: "To train models in the Lima prices project.",
       },
       {
         name: "XGBoost",

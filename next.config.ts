@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/es/projects", destination: "/es#projects", permanent: true },
       { source: "/es/about", destination: "/es#about", permanent: true },
+      // Proyecto retirado. Temporal, por si vuelve.
+      { source: "/projects/ski-recommender", destination: "/#projects", permanent: false },
+      { source: "/es/projects/ski-recommender", destination: "/es#projects", permanent: false },
       // Una sola dirección por página: el inglés no lleva prefijo.
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path+", destination: "/:path+", permanent: true },

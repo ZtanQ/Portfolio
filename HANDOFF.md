@@ -59,7 +59,7 @@ La cola se reordenó tras cruzar la auditoría de escaneo con el informe de merc
 
 Es el hueco más grande que queda, y el único que no puedo cerrar yo. Para un perfil de Data/ML, que el evaluador toque el modelo vale más que cualquier captura.
 
-- ALDIMI Predict y el recomendador SKI → Streamlit Community Cloud
+- ALDIMI Predict → Streamlit Community Cloud
 - FruitGuard → Hugging Face Spaces
 
 El campo `links.demo` ya existe en `projects.ts` y no lo usa ningún proyecto: una vez desplegado, es rellenar el campo. **Condición**: si la app duerme, el enlace lo advierte ("cold start, ~30 s"); si no se puede garantizar que levante, no se enlaza. Un enlace que tarda un minuto en responder juega en contra.
@@ -151,6 +151,8 @@ Por orden de cierre, para no volver a abrirlo sin motivo:
   | Motor de recomendación SKI | `jose-melgar/Smart-Kitchen-Intelligence` — entrenamiento y despliegue |
   | FruitGuard | `Dreelliot/FruitGuard` |
   | Career Assessment Platform | `DecideClaro/Vocatio-backend` + `DecideClaro/frontend-Vocation` |
+
+  **El recomendador SKI se retiró del sitio el 2026-12-24.** La fila se conserva como historial.
 
   Smart Kitchen y SKI son el mismo cuerpo de trabajo repartido en dos repositorios: el análisis con el dashboard por un lado, el entrenamiento con el despliegue por el otro. Cada ficha enlaza el suyo, no los dos.
 

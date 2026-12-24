@@ -27,7 +27,7 @@ const en = {
   },
   gallery: {
     title: "Featured projects",
-    lead: "Seven projects, each one on its own screen. Open any of them to see the data, the method and the result.",
+    lead: "Six projects, each one on its own screen. Open any of them to see the data, the method and the result.",
     lit: "Lit screens use",
     showAll: "Show all projects",
     watcher:
@@ -151,7 +151,7 @@ const es: Ui = {
   },
   gallery: {
     title: "Proyectos destacados",
-    lead: "Siete proyectos, cada uno en su propia pantalla. Abre cualquiera para ver los datos, el método y el resultado.",
+    lead: "Seis proyectos, cada uno en su propia pantalla. Abre cualquiera para ver los datos, el método y el resultado.",
     lit: "Las pantallas encendidas usan",
     showAll: "Ver todos los proyectos",
     watcher:

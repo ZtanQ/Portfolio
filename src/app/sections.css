@@ -217,6 +217,14 @@ html:not([data-theme="light"]) .to-dark {
 .wall > .screen:nth-child(odd) {
   grid-column: 3;
 }
+/* Two televisions on the right against three on the left: both stacks start
+ * on the floor. */
+.wall > .screen:nth-child(3) {
+  grid-row: 2;
+}
+.wall > .screen:nth-child(5) {
+  grid-row: 3;
+}
 .wall-center {
   grid-area: 1/2 / span 3;
   display: flex;
@@ -1294,7 +1302,11 @@ a.attachment:hover {
     display: contents;
   }
   .wall > .screen:nth-child(n) {
-    grid-column: auto;
+    grid-area: auto;
+  }
+  /* Five small screens in two columns: the last one takes the whole row. */
+  .wall > .screen:last-child {
+    grid-column: 1/-1;
   }
   .screen-large,
   .watcher {
